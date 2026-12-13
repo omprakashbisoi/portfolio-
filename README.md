@@ -17,12 +17,7 @@ portfolio/
 
 ## Pre-Publish Checklist
 
-1. **Fix minor typos in `assets/Om_Prakash_Bisoi_Resume.pdf`** before sharing widely:
-   - *Backend Devloper* → **Backend Developer**
-   - *Maruti Suzuki Indian Limited* → **Maruti Suzuki India Limited**
-   - *Gurugram,Hariyana* → **Gurugram, Haryana**
-   - *Python(Advance), C++(Advance)* → **Python (Advanced), C++ (Advanced)**
-   - *EDUCATIONS* → **Education**, *Canvas* → **Canva**
+1. Resume typos fixed (Developer, Maruti Suzuki India Limited, Gurugram, Haryana, Advanced, Education, Canva).
    - Confirm date range on CarLelo vs. MSIL Internship (`May 2026 – Jul 2026`).
 2. **Add ITPlacementX GitHub URL** in `index.html` and `script.js` once the repository is public.
 

@@ -6,14 +6,29 @@ Clean Professional portfolio website built with pure HTML, CSS, and JavaScript (
 
 ```text
 portfolio/
-├── index.html                        # Main single-page recruiter-ready portfolio
-├── styles.css                        # Clean Professional design system (#FFFFFF / #F8FAFC / #2563EB)
-├── script.js                         # Filters, Experience flow tab, Architecture modal, Email composer
+├── index.html                        # Main single-page portfolio
+├── styles.css                        # Design system, light + dark themes
+├── theme.js                          # Light/dark theme (follows system, remembers choice)
+├── script.js                         # Filters, modals, command palette, terminal, shared data
+├── stats.js                          # Live GitHub + LeetCode stats (6-hour browser cache)
+├── playground.js                     # In-browser API playground (/api/v1/...)
+├── enhance.js / src/enhance.ts       # WebGL hero grid, cursor, spotlight effects
+├── projects/
+│   ├── carlelo.html                  # Case study: CarLelo marketplace
+│   ├── golang-auth.html              # Case study: Go auth system
+│   └── django-blog.html              # Case study: Django blog RBAC
 ├── assets/
-│   ├── profile-photo.jpg             # Extracted portrait photo
+│   ├── profile-photo.jpg             # Portrait photo
+│   ├── favicon.svg                   # OPB favicon
 │   └── Om_Prakash_Bisoi_Resume.pdf   # Resume PDF linked from header & hero
 └── README.md                         # Hosting and pre-launch checklist
 ```
+
+## Live data sources
+
+- GitHub: the public REST API (`api.github.com`), 60 requests/hour per visitor without a token.
+- LeetCode: LeetCode has no official public API, so `stats.js` tries community mirrors in order. If all fail, the card shows a link to the profile instead of numbers.
+- Results are cached in `localStorage` for 6 hours.
 
 ## Pre-Publish Checklist
 

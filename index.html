@@ -22,7 +22,9 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -53,8 +55,13 @@
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#skills" class="nav-link">Skills &amp; DSA</a>
+        <a href="#playground" class="nav-link">API</a>
         <a href="#education" class="nav-link">Education</a>
         <a href="#contact" class="nav-link">Contact</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        </button>
         <button
           type="button"
           class="cmd-trigger"
@@ -445,6 +452,7 @@
               <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="carlelo">
                 Architecture &amp; Details
               </button>
+              <a href="projects/carlelo.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
             </div>
           </article>
 
@@ -482,6 +490,7 @@
               <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="golang-auth">
                 Architecture &amp; Details
               </button>
+              <a href="projects/golang-auth.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
             </div>
           </article>
 
@@ -519,6 +528,7 @@
               <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="django-blog">
                 Architecture &amp; Details
               </button>
+              <a href="projects/django-blog.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
             </div>
           </article>
 
@@ -658,6 +668,102 @@
               View LeetCode Profile (@omprakash200345)
             </a>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Activity Section -->
+    <section class="section section-alt" id="activity">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Live Activity</span>
+          <h2 class="section-title">Live GitHub &amp; LeetCode Stats</h2>
+          <p class="section-desc">
+            Pulled from GitHub and LeetCode when you open the page, so these numbers are always current.
+          </p>
+        </div>
+
+        <div class="live-grid">
+          <article class="live-card reveal" id="githubLive" aria-live="polite">
+            <header class="live-head">
+              <div class="live-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+                <h3>GitHub</h3>
+              </div>
+              <span class="live-pill"><span class="live-dot" aria-hidden="true"></span><span class="live-updated">Loading</span></span>
+            </header>
+            <div class="live-body">
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton skeleton-short"></div>
+            </div>
+            <a class="live-link" href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer">@omprakashbisoi on GitHub &rarr;</a>
+          </article>
+
+          <article class="live-card reveal" id="leetcodeLive" aria-live="polite">
+            <header class="live-head">
+              <div class="live-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                <h3>LeetCode</h3>
+              </div>
+              <span class="live-pill"><span class="live-dot" aria-hidden="true"></span><span class="live-updated">Loading</span></span>
+            </header>
+            <div class="live-body">
+              <div class="skeleton skeleton-row"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton skeleton-short"></div>
+            </div>
+            <a class="live-link" href="https://leetcode.com/u/omprakash200345/" target="_blank" rel="noopener noreferrer">@omprakash200345 on LeetCode &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Playground Section -->
+    <section class="section" id="playground">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">API Playground</span>
+          <h2 class="section-title">Query My Portfolio Like an API</h2>
+          <p class="section-desc">
+            Pick an endpoint or type a path. Requests are handled right in your browser by a small router. The two
+            <strong>LIVE</strong> endpoints fetch real data from GitHub and LeetCode.
+          </p>
+        </div>
+
+        <div class="pg reveal">
+          <aside class="pg-side">
+            <h3 class="pg-side-title">Endpoints</h3>
+            <ul class="pg-endpoints" id="pgEndpoints"></ul>
+          </aside>
+
+          <div class="pg-main">
+            <form class="pg-bar" id="pgForm" autocomplete="off">
+              <label class="visually-hidden" for="pgMethod">HTTP method</label>
+              <select id="pgMethod" class="pg-method">
+                <option>GET</option>
+                <option>POST</option>
+                <option>DELETE</option>
+              </select>
+              <div class="pg-url">
+                <span class="pg-base">/api/v1</span>
+                <label class="visually-hidden" for="pgPath">Path</label>
+                <input id="pgPath" type="text" spellcheck="false" placeholder="/projects/carlelo" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Send</button>
+            </form>
+
+            <div class="pg-response">
+              <div class="pg-meta">
+                <span class="pg-status" id="pgStatus">Ready</span>
+                <span id="pgTime"></span>
+                <span id="pgSize"></span>
+                <button type="button" class="inline-copy-btn pg-copy" id="pgCopy">Copy</button>
+              </div>
+              <code class="pg-curl" id="pgCurl"></code>
+              <pre class="json-viewer pg-output" id="pgOutput" aria-live="polite"></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -872,6 +978,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
+  <script src="stats.js"></script>
+  <script src="playground.js"></script>
   <script src="enhance.js" defer></script>
 </body>
 </html>

@@ -107,6 +107,9 @@
     }
   };
 
+  // Shared with playground.js (API playground)
+  window.PORTFOLIO_DATA = { candidate: CANDIDATE_JSON, projects: PROJECT_DETAILS };
+
   // DOM helpers
   function createEl(tag, className, text) {
     const el = document.createElement(tag);
@@ -396,6 +399,12 @@
     { label: "Inspect Golang Auth Architecture", hint: "Modal", action: () => openArchModal("golang-auth") },
     { label: "Inspect Django Blog RBAC Architecture", hint: "Modal", action: () => openArchModal("django-blog") },
     { label: "View Developer Profile as JSON", hint: "API", action: openJsonModal },
+    { label: "Jump to Live GitHub & LeetCode Stats", hint: "#activity", action: () => navigateTo("#activity") },
+    { label: "Open API Playground", hint: "#playground", action: () => navigateTo("#playground") },
+    { label: "Read CarLelo Case Study", hint: "Page", action: () => (window.location.href = "projects/carlelo.html") },
+    { label: "Read Golang Auth Case Study", hint: "Page", action: () => (window.location.href = "projects/golang-auth.html") },
+    { label: "Read Django Blog Case Study", hint: "Page", action: () => (window.location.href = "projects/django-blog.html") },
+    { label: "Toggle Dark / Light Theme", hint: "Theme", action: () => window.toggleTheme && window.toggleTheme() },
     {
       label: "Copy Email Address (omprakashbisoi5@gmail.com)",
       hint: "Clipboard",

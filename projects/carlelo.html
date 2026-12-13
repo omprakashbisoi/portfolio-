@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarLelo (B2C) — Used Car Marketplace — Case Study · Om Prakash Bisoi</title>
+  <meta name="description" content="How CarLelo, a Django and DRF used-car marketplace, is built: architecture, data model, OTP flows and 33 REST endpoints." />
+  <meta property="og:title" content="CarLelo (B2C) — Used Car Marketplace — Case Study" />
+  <meta property="og:description" content="How CarLelo, a Django and DRF used-car marketplace, is built: architecture, data model, OTP flows and 33 REST endpoints." />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Om Prakash Bisoi Home">
+        <span class="brand-mark" aria-hidden="true">OPB</span>
+        <span class="brand-text">Om Prakash Bisoi</span>
+      </a>
+      <nav class="primary-nav cs-nav" aria-label="Primary" style="display:flex;position:static;flex-direction:row;padding:0;border:0;background:none;box-shadow:none">
+        <a href="../index.html#projects" class="nav-link">All Projects</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="cs-back">&larr; Back to portfolio</a>
+        <div><span class="badge badge-blue">Featured · Full-Stack Backend</span> <span class="badge badge-neutral">2026</span> </div>
+        <h1 class="cs-title">CarLelo (B2C) — Used Car Marketplace</h1>
+        <p class="cs-lede">A Django marketplace for second-hand cars with buyer, seller and admin roles, email OTP sign-up, location-aware listings and a booking-to-order flow, exposed through both web pages and a REST API.</p>
+        <div class="cs-actions">
+          <a href="https://github.com/omprakashbisoi/project_car_lelo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source on GitHub</a>
+          <a href="../index.html#playground" class="btn btn-secondary">Query it in the API Playground</a>
+        </div>
+        <dl class="cs-facts"><div class="cs-fact"><dt>Stack</dt><dd>Django · DRF · MySQL</dd></div><div class="cs-fact"><dt>Roles</dt><dd>Buyer · Seller · Admin</dd></div><div class="cs-fact"><dt>Django apps</dt><dd>8</dd></div><div class="cs-fact"><dt>REST endpoints</dt><dd>33</dd></div></dl>
+      </div>
+    </section>
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#data-model">Data model</a><a href="#flows">Key flows</a><a href="#api">REST API</a><a href="#stack">Tech stack</a></nav>
+      <div class="cs-content">
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>CarLelo is a business-to-consumer marketplace for second-hand cars. Sellers list vehicles with photos and a location, buyers browse and search listings, save cars to a wishlist and book visits, and an admin oversees everything.</p>
+          <p>The project ships two interfaces over the same Django apps: server-rendered pages for the website, and a REST API built with <strong>Django REST Framework</strong> covering accounts, listings, wishlists, bookings, orders and notifications.</p>
+        </section>
+        <section id="architecture">
+          <h2>Architecture</h2>
+          <div class="cs-flow"><span>Browser / API client</span> <b aria-hidden="true">&rarr;</b> <span>Django views + DRF API</span> <b aria-hidden="true">&rarr;</b> <span>Role checks (buyer · seller · admin)</span> <b aria-hidden="true">&rarr;</b> <span>Domain apps</span> <b aria-hidden="true">&rarr;</b> <span>MySQL</span></div>
+          <p>The code is split into focused Django apps, one per domain:</p>
+          <ul class="clean-list"><li><strong>accounts</strong>: custom user model, email OTP registration, OTP password reset</li><li><strong>seller</strong>: car listings and image uploads</li><li><strong>buyer</strong>: car showcase, detail and search pages</li><li><strong>location</strong>: addresses with latitude and longitude</li><li><strong>wishlist</strong>, <strong>orders</strong>, <strong>notification</strong>, <strong>user_profile</strong></li></ul>
+          <p>DRF is configured with <code>DjangoFilterBackend</code>, <code>SearchFilter</code> and <code>OrderingFilter</code>, so list endpoints can be filtered, searched and sorted. The repo also includes a Dockerfile, docker-compose and a Procfile for deployment.</p>
+        </section>
+        <section id="data-model">
+          <h2>Data model</h2>
+          <div class="cs-models"><div class="cs-model"><h3>CustomUser</h3><ul><li>username, email (unique)</li><li>phone, first_name, age, bio</li><li>role: admin | buyer | seller</li><li class="fk">location → Location (1:1)</li><li>profile_image</li><li>created_at, updated_at</li></ul></div><div class="cs-model"><h3>EmailOTP</h3><ul><li>email (unique, indexed)</li><li>otp (6 chars)</li><li>expiry_time</li><li>resend_count, last_sent_at</li><li>is_verified</li></ul></div><div class="cs-model"><h3>PasswordResetOTP</h3><ul><li class="fk">user → CustomUser (1:1)</li><li>otp, expiry_time</li><li>resend_count, last_sent_at</li><li>is_verified</li></ul></div><div class="cs-model"><h3>Location</h3><ul><li>location_type</li><li>city, state, country, pin</li><li>address</li><li>latitude, longitude</li><li>index on (latitude, longitude)</li></ul></div><div class="cs-model"><h3>CarDetail</h3><ul><li class="fk">seller → CustomUser</li><li>brand, car_model, variant, year</li><li>fuel_type, kilometers, reg_state</li><li class="fk">car_location → Location</li><li>price, description</li><li>is_available, is_sold, sold_at</li></ul></div><div class="cs-model"><h3>ImageStore</h3><ul><li class="fk">car → CarDetail</li><li>car_image</li></ul></div><div class="cs-model"><h3>Wishlist</h3><ul><li class="fk">user → CustomUser</li><li class="fk">car → CarDetail</li><li>unique (user, car)</li><li>indexes on user, car</li></ul></div><div class="cs-model"><h3>Booking</h3><ul><li class="fk">user → CustomUser</li><li class="fk">car → CarDetail</li><li>mobile, booking_date, booking_time</li><li>message</li><li>status: pending | confirmed | cancelled | completed</li></ul></div><div class="cs-model"><h3>Order</h3><ul><li class="fk">user → CustomUser</li><li class="fk">car → CarDetail</li><li class="fk">booking → Booking (1:1)</li><li>car_name, car_price, seller_name</li><li>status: initiated | pending | paid | completed | cancelled</li><li>payment_id, payment_status</li></ul></div><div class="cs-model"><h3>Notification</h3><ul><li class="fk">buyer, seller → CustomUser</li><li class="fk">car → CarDetail</li><li class="fk">parent_request → Notification</li><li>request_type: contact / buy request, contact shared, buy / sell confirmation</li><li>status, is_read, visible_to</li><li class="fk">action_taken_by → CustomUser</li></ul></div></div>
+        </section>
+        <section id="flows">
+          <h2>Key flows</h2>
+          <h3>Three-step registration with email OTP</h3>
+          <div class="cs-flow"><span>Submit email</span> <b aria-hidden="true">&rarr;</b> <span>Receive 6-digit OTP</span> <b aria-hidden="true">&rarr;</b> <span>Verify OTP</span> <b aria-hidden="true">&rarr;</b> <span>Complete profile</span></div>
+          <p>Each OTP record stores an expiry time, a resend counter and the last time it was sent, so codes expire and resends can be limited. Password reset follows the same pattern with its own <code>PasswordResetOTP</code> table.</p>
+          <h3>Listing a car</h3>
+          <div class="cs-flow"><span>Car details</span> <b aria-hidden="true">&rarr;</b> <span>Location (lat / lng)</span> <b aria-hidden="true">&rarr;</b> <span>Photo upload</span></div>
+          <p>Sellers manage their listings from a dashboard with full CRUD and can mark a car available or unavailable with one request.</p>
+          <h3>From interest to order</h3>
+          <div class="cs-flow"><span>Contact / buy request</span> <b aria-hidden="true">&rarr;</b> <span>Seller action</span> <b aria-hidden="true">&rarr;</b> <span>Booking</span> <b aria-hidden="true">&rarr;</b> <span>Order</span></div>
+          <p>Buyers and sellers exchange requests through the notification model, which links a reply to the request it answers. An order is tied one-to-one to its booking and keeps its own copy of the car name, price and seller name.</p>
+        </section>
+        <section id="api">
+          <h2>REST API (33 endpoints)</h2>
+          <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">Area</th></tr></thead><tbody><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/register/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/register/verify-otp/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/register/complete/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/login/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/account/me/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/logout/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/password/reset/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/password/verify-otp/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/account/password/confirm/</code></td><td>Accounts &amp; auth</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/seller/sell-car/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/seller/sell-car/location/&lt;car_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/seller/sell-car/image-upload/&lt;car_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/seller/dashboard/cars/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/seller/dashboard/cars/&lt;car_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method put">PUT</span></td><td><code>/api/seller/dashboard/cars/&lt;car_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method patch">PATCH</span></td><td><code>/api/seller/dashboard/cars/&lt;car_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method delete">DELETE</span></td><td><code>/api/seller/dashboard/cars/&lt;car_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method patch">PATCH</span></td><td><code>/api/seller/dashboard/cars/&lt;car_id&gt;/toggle-availability/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/seller/dashboard/images/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/seller/dashboard/images/&lt;image_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method delete">DELETE</span></td><td><code>/api/seller/dashboard/images/&lt;image_id&gt;/</code></td><td>Seller dashboard</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/buyer/cars/</code></td><td>Buyer browsing</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/buyer/cars/&lt;car_id&gt;/</code></td><td>Buyer browsing</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/wishlist/&lt;car_id&gt;/</code></td><td>Wishlist</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/orders/</code></td><td>Bookings &amp; orders</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/orders/&lt;order_id&gt;/</code></td><td>Bookings &amp; orders</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/orders/bookings/</code></td><td>Bookings &amp; orders</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/orders/bookings/</code></td><td>Bookings &amp; orders</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/orders/bookings/&lt;booking_id&gt;/</code></td><td>Bookings &amp; orders</td></tr><tr><td><span class="cs-method get">GET</span></td><td><code>/api/notification/</code></td><td>Notifications</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/notification/create/&lt;car_id&gt;/&lt;request_type&gt;/</code></td><td>Notifications</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/notification/action/&lt;req_id&gt;/&lt;action&gt;/</code></td><td>Notifications</td></tr><tr><td><span class="cs-method post">POST</span></td><td><code>/api/notification/mark-as-read/</code></td><td>Notifications</td></tr></tbody></table></div>
+        </section>
+        <section id="stack">
+          <h2>Tech stack</h2>
+          <ul class="clean-list"><li>Python, Django 5.2, Django REST Framework 3.17</li><li>django-filter, django-cors-headers, django-crispy-forms</li><li>MySQL (via PyMySQL)</li><li>HTML, CSS, JavaScript templates</li><li>Docker, docker-compose, Gunicorn</li></ul>
+        </section>
+        <nav class="cs-next" aria-label="More case studies">
+          <a href="django-blog.html" class="cs-back">&larr; Django Blog RBAC</a>
+          <a href="golang-auth.html" class="cs-back">Golang Auth System &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span>2026</span> Om Prakash Bisoi.</p>
+      <div class="footer-links">
+        <a href="../index.html">Portfolio</a>
+        <a href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/Om_Prakash_Bisoi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

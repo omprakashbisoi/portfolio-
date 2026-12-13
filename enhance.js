@@ -16,8 +16,12 @@
       float head = fract(time * (0.04 + 0.08 * hash(row)) + hash(row + 7.0)) * (size.x + 200.0);
       float d = head - p.x;
       float pulse = step(23.0, cell.y) * step(0.0, d) * exp(-d / 60.0) * step(0.55, hash(row + 3.0));
-      float glow = exp(-distance(p, mouse) / 140.0);
-      float alpha = grid * (0.07 + glow * 0.35) + pulse * 0.55;
+      float col = floor(p.x / 48.0);
+      float vhead = fract(time * (0.03 + 0.06 * hash(col + 11.0)) + hash(col + 5.0)) * (size.y + 200.0);
+      float vd = vhead - (size.y - p.y);
+      float vpulse = step(23.0, cell.x) * step(0.0, vd) * exp(-vd / 50.0) * step(0.75, hash(col + 9.0));
+      float glow = exp(-distance(p, mouse) / 170.0);
+      float alpha = grid * (0.09 + glow * 0.5) + (pulse + vpulse) * 0.7;
       gl_FragColor = vec4(vec3(0.145, 0.388, 0.922) * alpha, alpha);
     }`;
     function startBackground(hero) {

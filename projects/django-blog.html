@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Platform with Role-Based Access Control — Case Study · Om Prakash Bisoi</title>
+  <meta name="description" content="How a Django blog uses groups and permissions to separate Admin, Editor and Manager roles, with its data model and routes." />
+  <meta property="og:title" content="Blog Platform with Role-Based Access Control — Case Study" />
+  <meta property="og:description" content="How a Django blog uses groups and permissions to separate Admin, Editor and Manager roles, with its data model and routes." />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Om Prakash Bisoi Home">
+        <span class="brand-mark" aria-hidden="true">OPB</span>
+        <span class="brand-text">Om Prakash Bisoi</span>
+      </a>
+      <nav class="primary-nav cs-nav" aria-label="Primary" style="display:flex;position:static;flex-direction:row;padding:0;border:0;background:none;box-shadow:none">
+        <a href="../index.html#projects" class="nav-link">All Projects</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="cs-back">&larr; Back to portfolio</a>
+        <div><span class="badge badge-neutral">Backend · RBAC</span> <span class="badge badge-neutral">Django</span> </div>
+        <h1 class="cs-title">Blog Platform with Role-Based Access Control</h1>
+        <p class="cs-lede">A Django blog where Admins, Editors and Managers share one dashboard, and Django groups and permissions decide what each role can do.</p>
+        <div class="cs-actions">
+          <a href="https://github.com/omprakashbisoi/django-blog" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source on GitHub</a>
+          <a href="../index.html#playground" class="btn btn-secondary">Query it in the API Playground</a>
+        </div>
+        <dl class="cs-facts"><div class="cs-fact"><dt>Stack</dt><dd>Python · Django</dd></div><div class="cs-fact"><dt>Roles</dt><dd>Admin · Editor · Manager</dd></div><div class="cs-fact"><dt>Models</dt><dd>5</dd></div><div class="cs-fact"><dt>Dashboard modules</dt><dd>Categories · Posts · Users</dd></div></dl>
+      </div>
+    </section>
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#roles">Roles &amp; access</a><a href="#data-model">Data model</a><a href="#routes">Routes</a><a href="#implementation">Implementation notes</a><a href="#stack">Tech stack</a></nav>
+      <div class="cs-content">
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>A multi-author blog built with Django. Visitors read posts, browse by category, search and comment. Staff sign in to a custom dashboard to manage categories, posts and users, and what each person can see and do there depends on their role.</p>
+        </section>
+        <section id="roles">
+          <h2>Roles &amp; access control</h2>
+          <p>Three roles (<strong>Admin</strong>, <strong>Editor</strong> and <strong>Manager</strong>) are built on Django's own auth system: groups, model permissions and the staff and superuser flags.</p>
+          <ul class="clean-list"><li>The dashboard requires login (<code>@login_required</code>).</li><li>User management only appears for accounts holding <code>auth.view_user</code>, and adding users requires <code>auth.add_user</code>.</li><li>The user form manages <code>groups</code>, <code>user_permissions</code>, <code>is_staff</code> and <code>is_superuser</code>, so roles are assigned without touching code.</li></ul>
+          <div class="cs-flow"><span>Request</span> <b aria-hidden="true">&rarr;</b> <span>Login check</span> <b aria-hidden="true">&rarr;</b> <span>Group &amp; permission check</span> <b aria-hidden="true">&rarr;</b> <span>Dashboard action</span></div>
+        </section>
+        <section id="data-model">
+          <h2>Data model</h2>
+          <div class="cs-models"><div class="cs-model"><h3>Category</h3><ul><li>category_name (unique)</li><li>created_at, updated_at</li></ul></div><div class="cs-model"><h3>Blog</h3><ul><li>title, slug (unique)</li><li class="fk">category → Category</li><li class="fk">author → User</li><li>featured_image</li><li>short_description, blog_body</li><li>status: Draft | Published</li><li>is_featured</li></ul></div><div class="cs-model"><h3>Comment</h3><ul><li class="fk">user → User</li><li class="fk">blog → Blog</li><li>comment</li><li>created_at, updated_at</li></ul></div><div class="cs-model"><h3>About</h3><ul><li>about_heading</li><li>about_description</li></ul></div><div class="cs-model"><h3>SocialLink</h3><ul><li>platform</li><li>link (URL)</li></ul></div></div>
+        </section>
+        <section id="routes">
+          <h2>Routes</h2>
+          <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th scope="col">Route</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>/</code></td><td>Home page</td></tr><tr><td><code>/category/&lt;id&gt;/</code></td><td>Posts in a category</td></tr><tr><td><code>/blogs/&lt;slug&gt;/</code></td><td>Single post with comments</td></tr><tr><td><code>/blogs/search/</code></td><td>Search posts</td></tr><tr><td><code>/register/, /login/, /logout/</code></td><td>Accounts</td></tr><tr><td><code>/dashbaord/</code></td><td>Staff dashboard</td></tr><tr><td><code>/dashbaord/category/…</code></td><td>Add, edit, delete categories</td></tr><tr><td><code>/dashbaord/posts/…</code></td><td>Add, edit, delete posts</td></tr><tr><td><code>/dashbaord/users/…</code></td><td>Add, edit, delete users</td></tr></tbody></table></div>
+        </section>
+        <section id="implementation">
+          <h2>Implementation notes</h2>
+          <ul class="clean-list"><li>Posts use unique slugs for readable URLs and a Draft / Published status, so editors can prepare posts before they go live.</li><li>Context processors share categories and social links with every template.</li><li>Forms are rendered with django-crispy-forms (Bootstrap 4).</li></ul>
+        </section>
+        <section id="stack">
+          <h2>Tech stack</h2>
+          <ul class="clean-list"><li>Python, Django 6</li><li>django-crispy-forms, Pillow for image uploads</li><li>HTML and CSS templates</li></ul>
+        </section>
+        <nav class="cs-next" aria-label="More case studies">
+          <a href="golang-auth.html" class="cs-back">&larr; Golang Auth System</a>
+          <a href="carlelo.html" class="cs-back">CarLelo Marketplace &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span>2026</span> Om Prakash Bisoi.</p>
+      <div class="footer-links">
+        <a href="../index.html">Portfolio</a>
+        <a href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/Om_Prakash_Bisoi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

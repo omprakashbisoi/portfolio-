@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modular Authentication System (Golang) — Case Study · Om Prakash Bisoi</title>
+  <meta name="description" content="How a framework-free Go authentication system handles sign-up, login, sessions and MySQL storage with the standard library." />
+  <meta property="og:title" content="Modular Authentication System (Golang) — Case Study" />
+  <meta property="og:description" content="How a framework-free Go authentication system handles sign-up, login, sessions and MySQL storage with the standard library." />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Om Prakash Bisoi Home">
+        <span class="brand-mark" aria-hidden="true">OPB</span>
+        <span class="brand-text">Om Prakash Bisoi</span>
+      </a>
+      <nav class="primary-nav cs-nav" aria-label="Primary" style="display:flex;position:static;flex-direction:row;padding:0;border:0;background:none;box-shadow:none">
+        <a href="../index.html#projects" class="nav-link">All Projects</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="cs-back">&larr; Back to portfolio</a>
+        <div><span class="badge badge-neutral">Systems · Auth Service</span> <span class="badge badge-neutral">Golang</span> </div>
+        <h1 class="cs-title">Modular Authentication System</h1>
+        <p class="cs-lede">Sign-up, login, update, delete and logout built with Go&#x27;s standard library and MySQL, with no web framework, to learn how routing, sessions and database access work underneath.</p>
+        <div class="cs-actions">
+          <a href="https://github.com/omprakashbisoi/Project-golang-login-signup-" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Source on GitHub</a>
+          <a href="../index.html#playground" class="btn btn-secondary">Query it in the API Playground</a>
+        </div>
+        <dl class="cs-facts"><div class="cs-fact"><dt>Language</dt><dd>Go</dd></div><div class="cs-fact"><dt>HTTP</dt><dd>net/http (stdlib)</dd></div><div class="cs-fact"><dt>Database</dt><dd>MySQL</dd></div><div class="cs-fact"><dt>Routes</dt><dd>7</dd></div></dl>
+      </div>
+    </section>
+    <div class="container cs-layout">
+      <nav class="cs-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#routes">Routes</a><a href="#implementation">Implementation notes</a><a href="#roadmap">Roadmap</a><a href="#stack">Tech stack</a></nav>
+      <div class="cs-content">
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>A small account system written in Go with only the standard library's <code>net/http</code> and <code>html/template</code>, plus the MySQL driver. Users can sign up, log in, see a dashboard, update their username and password, delete their account and log out.</p>
+          <p>The goal was to understand what web frameworks normally hide: routing, form handling, database access and session state, all wired up by hand.</p>
+        </section>
+        <section id="architecture">
+          <h2>Architecture</h2>
+          <div class="cs-flow"><span>HTML form</span> <b aria-hidden="true">&rarr;</b> <span>net/http handler</span> <b aria-hidden="true">&rarr;</b> <span>database/sql + MySQL</span> <b aria-hidden="true">&rarr;</b> <span>html/template response</span></div>
+          <h3>Session handling</h3>
+          <div class="cs-flow"><span>Login succeeds</span> <b aria-hidden="true">&rarr;</b> <span>16 random bytes from crypto/rand</span> <b aria-hidden="true">&rarr;</b> <span>Hex session ID</span> <b aria-hidden="true">&rarr;</b> <span>Server-side session map</span> <b aria-hidden="true">&rarr;</b> <span>&quot;session&quot; cookie</span></div>
+          <p>Protected pages read the <code>session</code> cookie and look the ID up on the server before rendering. Logging out deletes the server-side entry and expires the cookie.</p>
+        </section>
+        <section id="routes">
+          <h2>Routes</h2>
+          <div class="cs-table-wrap"><table class="cs-table"><thead><tr><th scope="col">Route</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>/</code></td><td>Sign-up page</td></tr><tr><td><code>/signup</code></td><td>Create an account</td></tr><tr><td><code>/login</code></td><td>Check credentials and start a session</td></tr><tr><td><code>/dashbord</code></td><td>Session-protected dashboard</td></tr><tr><td><code>/update</code></td><td>Change username and password</td></tr><tr><td><code>/delete</code></td><td>Delete the account</td></tr><tr><td><code>/logout</code></td><td>End the session</td></tr></tbody></table></div>
+        </section>
+        <section id="implementation">
+          <h2>Implementation notes</h2>
+          <ul class="clean-list"><li>All SQL uses <code>?</code> placeholders and prepared statements, so user input is never concatenated into queries.</li><li>Session IDs come from <code>crypto/rand</code>, not a predictable counter.</li><li>Errors render through a shared error template instead of exposing raw messages.</li><li>One Go file (about 220 lines) and six HTML templates keep the whole flow easy to read.</li></ul>
+        </section>
+        <section id="roadmap">
+          <h2>Roadmap</h2>
+          <ul class="clean-list"><li>Hash passwords with bcrypt before storing them.</li><li>Identify the account to update or delete from the session, not from form input.</li><li>Read database credentials from environment variables.</li><li>Persist sessions in MySQL or Redis and set <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code> on the cookie.</li><li>Split handlers, storage and templates into packages.</li></ul>
+        </section>
+        <section id="stack">
+          <h2>Tech stack</h2>
+          <ul class="clean-list"><li>Go: net/http, html/template, database/sql, crypto/rand</li><li>MySQL with go-sql-driver/mysql</li><li>HTML and CSS templates</li></ul>
+        </section>
+        <nav class="cs-next" aria-label="More case studies">
+          <a href="carlelo.html" class="cs-back">&larr; CarLelo Marketplace</a>
+          <a href="django-blog.html" class="cs-back">Django Blog RBAC &rarr;</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span>2026</span> Om Prakash Bisoi.</p>
+      <div class="footer-links">
+        <a href="../index.html">Portfolio</a>
+        <a href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../assets/Om_Prakash_Bisoi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Om Prakash Bisoi — Backend Developer &amp; Software Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Om Prakash Bisoi — Backend Developer & Software Engineering student at VSSUT Burla. Ex-Backend Intern at Maruti Suzuki (FastAPI, Python, MySQL, Django, Golang) with 300+ LeetCode problems solved."
+  />
+  <meta property="og:title" content="Om Prakash Bisoi — Backend Developer & Software Engineer" />
+  <meta
+    property="og:description"
+    content="Backend Developer experienced in Python, FastAPI, Django, Golang, and MySQL. Ex-Backend Intern at Maruti Suzuki India Limited."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2563EB" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Om Prakash Bisoi Home">
+        <span class="brand-mark" aria-hidden="true">OPB</span>
+        <span class="brand-text">Om Prakash Bisoi</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills &amp; DSA</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmdPaletteTrigger"
+          aria-label="Open quick navigation palette"
+        >
+          <span>Quick Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a
+          href="assets/Om_Prakash_Bisoi_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
+          Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Seeking Backend / Software Engineering Internships
+          </div>
+
+          <h1 class="hero-title">
+            Building reliable backend systems, clean APIs, and scalable web architectures.
+          </h1>
+
+          <p class="hero-subtitle">
+            I’m <strong>Om Prakash Bisoi</strong>, a B.Tech student at
+            <strong>VSSUT Burla</strong> and former <strong>Backend Developer Intern at Maruti Suzuki India Limited</strong>.
+            I specialize in <strong>Python, FastAPI, Django, Golang, and MySQL</strong>, backed by strong DSA fundamentals.
+          </p>
+
+          <div class="hero-meta">
+            <span class="meta-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Bhubaneswar, Odisha, India
+            </span>
+            <span class="meta-item">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              Ex-Backend Intern · Maruti Suzuki (MSIL)
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a
+              href="assets/Om_Prakash_Bisoi_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              View Resume (PDF)
+            </a>
+            <button type="button" class="btn btn-secondary" id="openJsonBtn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              JSON View
+            </button>
+            <button type="button" class="btn btn-ghost copy-email-btn" data-email="omprakashbisoi5@gmail.com">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copy Email
+            </button>
+          </div>
+
+          <div class="social-row" aria-label="Developer profiles">
+            <a
+              href="https://github.com/omprakashbisoi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/om-prakash-bisoi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://leetcode.com/u/omprakash200345/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              LeetCode (300+)
+            </a>
+            <a href="mailto:omprakashbisoi5@gmail.com" class="social-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              omprakashbisoi5@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Snapshot Card -->
+        <aside class="profile-card" aria-label="Candidate Summary">
+          <div class="profile-header">
+            <div class="avatar-wrap">
+              <img
+                src="assets/profile-photo.jpg"
+                alt="Portrait of Om Prakash Bisoi"
+                class="profile-avatar"
+                width="120"
+                height="150"
+              />
+            </div>
+            <div>
+              <h2 class="profile-name">Om Prakash Bisoi</h2>
+              <p class="profile-role">Backend Developer</p>
+              <p class="profile-uni">B.Tech · VSSUT, Burla (2024–2028)</p>
+            </div>
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <dl class="profile-facts">
+            <div class="fact-row">
+              <dt>Primary Stack</dt>
+              <dd>Python · FastAPI · Django · Go</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Database &amp; APIs</dt>
+              <dd>MySQL · REST · JWT · OpenAPI</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Industry Exp.</dt>
+              <dd>Maruti Suzuki (Digital Enterprise)</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Problem Solving</dt>
+              <dd>300+ LeetCode (C++)</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Academic Record</dt>
+              <dd>8.5 CGPA (9.16 in 4th Sem)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Recruiter At-a-Glance Highlights -->
+    <section class="section section-alt highlights-section" aria-label="Key Highlights">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-card reveal">
+            <span class="highlight-value">MSIL</span>
+            <span class="highlight-label">Backend Intern · Digital Enterprise (AOS)</span>
+          </div>
+          <div class="highlight-card reveal">
+            <span class="highlight-value">300+</span>
+            <span class="highlight-label">LeetCode Problems Solved (C++)</span>
+          </div>
+          <div class="highlight-card reveal">
+            <span class="highlight-value">8.5 CGPA</span>
+            <span class="highlight-label">B.Tech · VSSUT Burla (9.16 4th Sem)</span>
+          </div>
+          <div class="highlight-card reveal">
+            <span class="highlight-value">4 Systems</span>
+            <span class="highlight-label">FastAPI, Django, Golang &amp; MySQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Experience</span>
+          <h2 class="section-title">Industry Experience</h2>
+          <p class="section-desc">
+            Hands-on backend engineering in an enterprise environment, building documented and validated REST services.
+          </p>
+        </div>
+
+        <article class="experience-card reveal">
+          <div class="exp-top">
+            <div>
+              <div class="exp-badge-row">
+                <span class="badge badge-blue">Internship</span>
+                <span class="badge badge-neutral">On-site · Gurugram, Haryana</span>
+              </div>
+              <h3 class="exp-role">Backend Developer Intern</h3>
+              <p class="exp-company">Maruti Suzuki India Limited (MSIL) · Digital Enterprise – AOS</p>
+            </div>
+            <div class="exp-period">May 2026 – Jul 2026</div>
+          </div>
+
+          <p class="exp-summary">
+            Contributed to backend API development for the <strong>iServe Knowledge-Based Chatbot</strong>, focusing on
+            RESTful endpoint design, strict request validation, OpenAPI documentation, and structured service-request data workflows.
+          </p>
+
+          <!-- Interactive Experience View Switcher -->
+          <div class="exp-tabs" role="tablist" aria-label="Experience details view">
+            <button
+              type="button"
+              class="tab-btn active"
+              role="tab"
+              aria-selected="true"
+              data-exp-tab="responsibilities"
+            >
+              Key Contributions
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-exp-tab="architecture"
+            >
+              API &amp; Data Flow
+            </button>
+          </div>
+
+          <div class="exp-panel active" id="exp-panel-responsibilities" role="tabpanel">
+            <ul class="clean-list">
+              <li>
+                Developed REST APIs using <strong>Python</strong> and <strong>FastAPI</strong> to power query processing and knowledge retrieval for the iServe assistant.
+              </li>
+              <li>
+                Implemented <strong>Pydantic</strong> schemas for strict request and response validation, preventing malformed payloads across service endpoints.
+              </li>
+              <li>
+                Tested, verified, and documented endpoints with <strong>Swagger / OpenAPI</strong> for reliable frontend and service integration.
+              </li>
+              <li>
+                Worked with <strong>MySQL</strong> and <strong>Git</strong> on service request and incident ticket data—analyzing fields including SR/Incident ID, department, category, subcategory, closure code, workgroup, problem area, and resolution notes.
+              </li>
+            </ul>
+          </div>
+
+          <div class="exp-panel" id="exp-panel-architecture" role="tabpanel" hidden>
+            <div class="flow-strip" aria-label="iServe API Request Flow">
+              <div class="flow-node">
+                <span class="flow-step">01 · Client</span>
+                <strong>Chatbot Query / SR Payload</strong>
+                <span>JSON over HTTPS</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="flow-node">
+                <span class="flow-step">02 · Validation</span>
+                <strong>FastAPI + Pydantic</strong>
+                <span>Type &amp; schema enforcement</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="flow-node">
+                <span class="flow-step">03 · Contract</span>
+                <strong>OpenAPI / Swagger</strong>
+                <span>Interactive testing &amp; docs</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="flow-node">
+                <span class="flow-step">04 · Storage</span>
+                <strong>MySQL Ticket Store</strong>
+                <span>SR, Category, Workgroup, Solution</span>
+              </div>
+            </div>
+            <p class="flow-note">
+              Analyzed structured IT service fields (SR/Incident, Department, Category, Subcategory, Problem Area, Workgroup, Closure Code, and Solutions) to support knowledge retrieval APIs.
+            </p>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Pydantic</span>
+            <span class="tag">Swagger / OpenAPI</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Git</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">Projects</span>
+            <h2 class="section-title">Featured Engineering Projects</h2>
+            <p class="section-desc">
+              Practical backend and full-stack applications focused on authentication, role-based access, database design, and clean APIs.
+            </p>
+          </div>
+
+          <div class="project-controls">
+            <div class="search-wrap">
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="projectSearch"
+                class="search-input"
+                placeholder="Search by tech (Django, Go, JWT...)"
+                aria-label="Search projects"
+              />
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter projects by stack">
+              <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
+              <button type="button" class="filter-btn" data-filter="django">Python / Django</button>
+              <button type="button" class="filter-btn" data-filter="golang">Golang</button>
+              <button type="button" class="filter-btn" data-filter="in-progress">In Progress</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: CarLelo -->
+          <article class="project-card reveal" data-category="django">
+            <div class="project-top">
+              <span class="badge badge-blue">Featured · Full-Stack Backend</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">CarLelo (B2C) — Used Car Marketplace</h3>
+            <p class="project-summary">
+              Full-stack Django marketplace supporting Buyer, Seller, and Super Admin workflows with OTP authentication,
+              geolocation-based car discovery, and end-to-end order tracking.
+            </p>
+            <ul class="project-bullets">
+              <li>Email-based auth &amp; OTP password reset across Buyer, Seller, and Admin roles</li>
+              <li>Latitude/longitude car discovery, wishlist, booking flow, and order management</li>
+              <li>Relational MySQL schema with seller &amp; super-admin CRUD dashboards</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Django</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag tag-muted">DRF (Planned)</span>
+            </div>
+            <div class="project-actions">
+              <a
+                href="https://github.com/omprakashbisoi/project_car_lelo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                GitHub Repo
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="carlelo">
+                Architecture &amp; Details
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Golang Auth System -->
+          <article class="project-card reveal" data-category="golang">
+            <div class="project-top">
+              <span class="badge badge-neutral">Systems · Auth Service</span>
+              <span class="project-year">Golang</span>
+            </div>
+            <h3 class="project-title">Modular Authentication System</h3>
+            <p class="project-summary">
+              Lightweight, framework-independent authentication service written in Go, designed with clean separation of
+              handlers, session state, and security boundaries.
+            </p>
+            <ul class="project-bullets">
+              <li>Secure signup, login, logout, and session management workflows</li>
+              <li>Modular, framework-independent Go architecture for easy reuse</li>
+              <li>Minimal server-rendered UI for testing auth &amp; session states</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Golang</span>
+              <span class="tag">Session Auth</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+            <div class="project-actions">
+              <a
+                href="https://github.com/omprakashbisoi/Project-golang-login-signup-"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                GitHub Repo
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="golang-auth">
+                Architecture &amp; Details
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Django Blog RBAC -->
+          <article class="project-card reveal" data-category="django">
+            <div class="project-top">
+              <span class="badge badge-neutral">Backend · RBAC</span>
+              <span class="project-year">Django</span>
+            </div>
+            <h3 class="project-title">Blog Platform with Role-Based Access Control</h3>
+            <p class="project-summary">
+              Multi-user content publishing platform engineered around strict permission boundaries for Admin, Editor,
+              and Manager roles.
+            </p>
+            <ul class="project-bullets">
+              <li>Three-tier RBAC permissions governing post creation, editing, and publishing</li>
+              <li>Custom authentication and authorization guards protecting user &amp; post actions</li>
+              <li>Clean Django ORM models and maintainable server-side templates</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Django</span>
+              <span class="tag">RBAC</span>
+              <span class="tag">HTML / CSS</span>
+            </div>
+            <div class="project-actions">
+              <a
+                href="https://github.com/omprakashbisoi/django-blog"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                GitHub Repo
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="django-blog">
+                Architecture &amp; Details
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: ITPlacementX -->
+          <article class="project-card reveal" data-category="django in-progress">
+            <div class="project-top">
+              <span class="badge badge-amber">In Progress</span>
+              <span class="project-year">Backend</span>
+            </div>
+            <h3 class="project-title">ITPlacementX — Career Acceleration Platform</h3>
+            <p class="project-summary">
+              Career mentorship and networking backend uniting Trainees, Trainers, Companies, and Admins with
+              JWT authentication and email OTP verification.
+            </p>
+            <ul class="project-bullets">
+              <li>Multi-role user architecture: Trainee, Trainer, Company, and Admin</li>
+              <li>JWT-secured REST endpoints with Email OTP registration workflow</li>
+              <li>Mentorship scheduling, trainer profiles, and frontend client planned</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Django</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JWT</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag tag-muted">Next.js (Planned)</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm open-arch-btn" data-project="itplacementx">
+                Architecture &amp; Roadmap
+              </button>
+              <span class="repo-pending">Repo publishing soon</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-projects" id="emptyProjects" hidden>
+          <p>No projects match your current filter or search term.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Problem Solving Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Technical Stack &amp; Problem Solving</h2>
+          <p class="section-desc">
+            Technologies used directly in internships, production-style projects, and competitive programming.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-grid">
+            <div class="skill-card reveal">
+              <h3 class="skill-category">Languages</h3>
+              <div class="tag-row">
+                <span class="tag">Python (Advanced)</span>
+                <span class="tag">C++ (Advanced)</span>
+                <span class="tag">Go (Intermediate)</span>
+                <span class="tag">SQL</span>
+              </div>
+            </div>
+
+            <div class="skill-card reveal">
+              <h3 class="skill-category">Backend &amp; Frameworks</h3>
+              <div class="tag-row">
+                <span class="tag">FastAPI</span>
+                <span class="tag">Django</span>
+                <span class="tag">Django REST Framework</span>
+              </div>
+            </div>
+
+            <div class="skill-card reveal">
+              <h3 class="skill-category">APIs &amp; Databases</h3>
+              <div class="tag-row">
+                <span class="tag">MySQL</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">JWT Authentication</span>
+                <span class="tag">Pydantic</span>
+                <span class="tag">Swagger / OpenAPI</span>
+              </div>
+            </div>
+
+            <div class="skill-card reveal">
+              <h3 class="skill-category">Web &amp; Developer Tools</h3>
+              <div class="tag-row">
+                <span class="tag">JavaScript</span>
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+              </div>
+            </div>
+
+            <div class="skill-card skill-card-wide reveal">
+              <div class="exploring-row">
+                <div>
+                  <h3 class="skill-category">Currently Exploring</h3>
+                  <p class="exploring-note">Building foundational knowledge beyond backend engineering</p>
+                </div>
+                <div class="tag-row">
+                  <span class="tag tag-blue">Machine Learning</span>
+                  <span class="tag tag-blue">Deep Learning</span>
+                  <span class="tag tag-blue">LLMs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DSA / LeetCode Card -->
+          <aside class="dsa-card reveal">
+            <div class="dsa-top">
+              <span class="badge badge-blue">Data Structures &amp; Algorithms</span>
+              <div class="dsa-number">300+</div>
+              <p class="dsa-caption">Problems Solved on LeetCode</p>
+            </div>
+
+            <p class="dsa-desc">
+              Consistent algorithmic problem solving using <strong>C++</strong>, sharpening time/space optimization,
+              edge-case reasoning, and technical interview readiness.
+            </p>
+
+            <ul class="clean-list dsa-list">
+              <li>Arrays, Hashing, Two Pointers &amp; Sliding Window</li>
+              <li>Linked Lists, Stacks, Queues &amp; Binary Search</li>
+              <li>Trees, Graphs &amp; Dynamic Programming patterns</li>
+            </ul>
+
+            <a
+              href="https://leetcode.com/u/omprakash200345/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-full"
+            >
+              View LeetCode Profile (@omprakash200345)
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Education</span>
+          <h2 class="section-title">Academic Background</h2>
+        </div>
+
+        <div class="edu-stack">
+          <article class="edu-card edu-card-primary reveal">
+            <div class="edu-main">
+              <span class="badge badge-blue">Undergraduate</span>
+              <h3 class="edu-school">Veer Surendra Sai University of Technology (VSSUT), Burla</h3>
+              <p class="edu-degree">Bachelor of Technology (B.Tech) · Production Engineering</p>
+              <p class="edu-extra">Burla, Odisha, India · Active member of technical problem-solving &amp; backend development tracks</p>
+            </div>
+            <div class="edu-right">
+              <div class="edu-date">Sep 2024 – May 2028</div>
+              <div class="edu-score">CGPA: 8.5</div>
+              <div class="edu-subscore">4th Sem SGPA: 9.16</div>
+            </div>
+          </article>
+
+          <div class="edu-secondary-grid">
+            <article class="edu-card reveal">
+              <div class="edu-main">
+                <h3 class="edu-school">Biju Patnaik Higher Secondary School</h3>
+                <p class="edu-degree">CHSC, Science (PCM) · Ashrampatna, Jagatsinghpur</p>
+              </div>
+              <div class="edu-right">
+                <div class="edu-date">Jul 2021 – May 2023</div>
+                <div class="edu-score">67.8%</div>
+              </div>
+            </article>
+
+            <article class="edu-card reveal">
+              <div class="edu-main">
+                <h3 class="edu-school">Rasalpur Nodal Govt High School</h3>
+                <p class="edu-degree">CHSE · Rasalpur, Jagatsinghpur</p>
+              </div>
+              <div class="edu-right">
+                <div class="edu-date">Jul 2020 – May 2021</div>
+                <div class="edu-score">72.00%</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-info">
+            <span class="section-eyebrow">Contact</span>
+            <h2 class="section-title">Let’s Connect</h2>
+            <p class="contact-desc">
+              I’m actively seeking <strong>Backend Developer</strong> and <strong>Software Engineering</strong> internship
+              opportunities, and I’m always glad to connect with recruiters, engineers, and professors.
+            </p>
+
+            <div class="contact-channels">
+              <div class="channel-item">
+                <span class="channel-label">Email</span>
+                <div class="channel-value-row">
+                  <a href="mailto:omprakashbisoi5@gmail.com" class="channel-link">omprakashbisoi5@gmail.com</a>
+                  <button
+                    type="button"
+                    class="inline-copy-btn copy-email-btn"
+                    data-email="omprakashbisoi5@gmail.com"
+                    aria-label="Copy email address"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="channel-item">
+                <span class="channel-label">Location</span>
+                <span class="channel-value">Bhubaneswar, Odisha, India</span>
+              </div>
+
+              <div class="channel-item">
+                <span class="channel-label">Links</span>
+                <div class="channel-links-inline">
+                  <a href="https://www.linkedin.com/in/om-prakash-bisoi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <span aria-hidden="true">&middot;</span>
+                  <a href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span aria-hidden="true">&middot;</span>
+                  <a href="https://leetcode.com/u/omprakash200345/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <h3 class="form-title">Send a Quick Note</h3>
+            <div class="form-field">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Recruiter / Hiring Manager" required />
+            </div>
+            <div class="form-field">
+              <label for="senderOrg">Company / University (Optional)</label>
+              <input id="senderOrg" name="org" type="text" placeholder="Company or Institution" />
+            </div>
+            <div class="form-field">
+              <label for="senderMessage">Message</label>
+              <textarea
+                id="senderMessage"
+                name="message"
+                rows="4"
+                placeholder="Hi Om, we'd love to connect regarding a Backend Developer internship..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Compose Email to Om</button>
+            <p class="form-note">Opens your default email client pre-filled with your message.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="currentYear">2026</span> Om Prakash Bisoi. Built with clean HTML, CSS, and JavaScript.
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/om-prakash-bisoi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://leetcode.com/u/omprakash200345/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="assets/Om_Prakash_Bisoi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div class="modal-backdrop" id="archModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-blue" id="modalBadge">Architecture</span>
+          <h3 class="modal-title" id="modalTitle">Project Details</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Developer JSON Profile Modal -->
+  <div class="modal-backdrop" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle" hidden>
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-blue">GET /api/v1/developer/om-prakash-bisoi</span>
+          <h3 class="modal-title" id="jsonModalTitle">Candidate API Response (200 OK)</h3>
+        </div>
+        <button type="button" class="modal-close" id="jsonModalClose" aria-label="Close JSON viewer">
+          &times;
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <pre class="json-viewer" id="jsonViewer"></pre>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="copyJsonBtn">Copy JSON</button>
+        <button type="button" class="btn btn-primary btn-sm" id="jsonModalDone">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Jump Command Palette -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdInput" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-search-bar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          id="cmdInput"
+          placeholder="Type a section, project, or action..."
+          autocomplete="off"
+        />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+    &uarr;
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

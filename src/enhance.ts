@@ -2,27 +2,32 @@
 (() => {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ----- Hero background: GLSL grid with pulses travelling like requests -----
+  // ----- Hero background: flowing teal/blue gradient with fine vertical scanlines -----
   const fragment = `
     precision mediump float;
     uniform vec2 size, mouse;
     uniform float time;
-    float hash(float n) { return fract(sin(n) * 43758.5453); }
     void main() {
-      vec2 p = gl_FragCoord.xy;
-      vec2 cell = abs(fract(p / 48.0) - 0.5) * 48.0;
-      float grid = step(23.0, max(cell.x, cell.y));
-      float row = floor(p.y / 48.0);
-      float head = fract(time * (0.04 + 0.08 * hash(row)) + hash(row + 7.0)) * (size.x + 200.0);
-      float d = head - p.x;
-      float pulse = step(23.0, cell.y) * step(0.0, d) * exp(-d / 60.0) * step(0.55, hash(row + 3.0));
-      float col = floor(p.x / 48.0);
-      float vhead = fract(time * (0.03 + 0.06 * hash(col + 11.0)) + hash(col + 5.0)) * (size.y + 200.0);
-      float vd = vhead - (size.y - p.y);
-      float vpulse = step(23.0, cell.x) * step(0.0, vd) * exp(-vd / 50.0) * step(0.75, hash(col + 9.0));
-      float glow = exp(-distance(p, mouse) / 170.0);
-      float alpha = grid * (0.09 + glow * 0.5) + (pulse + vpulse) * 0.7;
-      gl_FragColor = vec4(vec3(0.145, 0.388, 0.922) * alpha, alpha);
+      vec2 uv = gl_FragCoord.xy / size;
+      vec2 q = vec2(uv.x * size.x / size.y, uv.y) * 0.75;
+      float t = time * 0.12;
+      vec2 w = q + 0.28 * vec2(sin(q.y * 2.3 + t * 1.7) + sin(q.y * 4.1 - t),
+                               cos(q.x * 1.9 - t * 1.3) + sin(q.x * 3.7 + t * 0.8));
+      float a = 0.5 + 0.5 * sin(w.x * 1.6 + t * 2.0 + sin(w.y * 2.0 + t));
+      float b = 0.5 + 0.5 * sin(w.y * 2.2 - t * 1.4 + cos(w.x * 1.4 - t));
+      vec3 deep = vec3(0.0, 0.01, 0.06);
+      vec3 navy = vec3(0.02, 0.05, 0.32);
+      vec3 blue = vec3(0.09, 0.36, 0.68);
+      vec3 teal = vec3(0.0, 0.74, 0.80);
+      vec3 col = mix(deep, navy, b);
+      col = mix(col, blue, smoothstep(0.35, 0.9, a) * 0.85);
+      col = mix(col, teal, smoothstep(0.5, 1.0, a * b + 0.35 * (1.0 - uv.x)) * 0.9);
+      vec2 m = mouse / size.y * 0.75;
+      col += teal * exp(-distance(q, m) * 3.5) * 0.22;
+      col *= mix(0.08, 1.0, smoothstep(1.1, 0.3, uv.x));
+      col *= mix(0.6, 1.0, smoothstep(0.0, 0.4, uv.y));
+      col *= 0.93 + 0.07 * sin(gl_FragCoord.x * 1.5708);
+      gl_FragColor = vec4(col, 1.0);
     }`;
 
   function startBackground(hero: HTMLElement): void {

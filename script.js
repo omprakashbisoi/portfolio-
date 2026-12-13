@@ -646,7 +646,7 @@
   }
 })();
 
-// Cursor follower and card spotlight (mouse and trackpad only)
+// Card spotlight (mouse and trackpad only)
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
@@ -663,44 +663,4 @@
     });
   });
 
-  const dot = document.createElement("div");
-  const ring = document.createElement("div");
-  dot.className = "cursor-dot";
-  ring.className = "cursor-ring";
-  dot.setAttribute("aria-hidden", "true");
-  ring.setAttribute("aria-hidden", "true");
-  document.body.append(dot, ring);
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const interactive = "a, button, input, textarea, select, label, [role='tab']";
-  let x = 0, y = 0, rx = 0, ry = 0, frame = null, seen = false;
-
-  function follow() {
-    const ease = reduced ? 1 : 0.18;
-    rx += (x - rx) * ease;
-    ry += (y - ry) * ease;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    frame = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(follow) : null;
-  }
-
-  function show(visible) {
-    dot.style.opacity = ring.style.opacity = visible ? "1" : "0";
-  }
-
-  document.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    x = e.clientX;
-    y = e.clientY;
-    if (!seen) { rx = x; ry = y; seen = true; }
-    dot.style.transform = `translate(${x}px, ${y}px)`;
-    show(true);
-    if (!frame) frame = requestAnimationFrame(follow);
-  });
-
-  document.addEventListener("pointerover", (e) => {
-    ring.classList.toggle("is-hover", !!e.target.closest(interactive));
-  });
-  document.addEventListener("pointerdown", () => ring.classList.add("is-down"));
-  document.addEventListener("pointerup", () => ring.classList.remove("is-down"));
-  document.documentElement.addEventListener("pointerleave", () => show(false));
 })();

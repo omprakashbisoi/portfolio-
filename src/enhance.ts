@@ -3,7 +3,7 @@
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ----- Hero background: flowing gradient that follows the site theme -----
-  // Dark theme: deep navy with teal/blue currents and faint scanlines.
+  // Dark theme: deep purple with violet currents and faint scanlines.
   // Light theme: soft pastel sky/teal wash with no lines, so dark text stays readable.
   const fragment = `
     precision mediump float;
@@ -20,10 +20,10 @@
       vec2 m = mouse / size.y * 0.75;
       float glow = exp(-distance(q, m) * 3.5);
 
-      vec3 deep = vec3(0.0, 0.01, 0.06);
-      vec3 navy = vec3(0.02, 0.05, 0.30);
-      vec3 blue = vec3(0.08, 0.30, 0.58);
-      vec3 teal = vec3(0.0, 0.52, 0.60);
+      vec3 deep = vec3(0.035, 0.01, 0.075);
+      vec3 navy = vec3(0.13, 0.03, 0.30);
+      vec3 blue = vec3(0.26, 0.08, 0.54);
+      vec3 teal = vec3(0.46, 0.18, 0.74);
       vec3 d = mix(deep, navy, b);
       d = mix(d, blue, smoothstep(0.35, 0.9, a) * 0.7);
       d = mix(d, teal, smoothstep(0.5, 1.0, a * b + 0.3 * (1.0 - uv.x)) * 0.65);
@@ -183,6 +183,25 @@
       btn.addEventListener("pointerleave", () => (btn.style.translate = ""));
     });
   }
+
+  // ----- Typing role line (shown in the dark theme) -----
+  function startTyping(el: HTMLElement): void {
+    const roles = (el.dataset.roles || "").split("|").filter(Boolean);
+    if (roles.length < 2 || calm) return;
+    let index = 0, length = roles[0].length, deleting = false;
+    const tick = (): void => {
+      const word = roles[index];
+      if (!deleting && length === word.length) { deleting = true; setTimeout(tick, 1800); return; }
+      if (deleting && length === 0) { deleting = false; index = (index + 1) % roles.length; }
+      length += deleting ? -1 : 1;
+      el.textContent = roles[index].slice(0, length);
+      setTimeout(tick, deleting ? 45 : 95);
+    };
+    setTimeout(tick, 1800);
+  }
+
+  const typing = document.querySelector<HTMLElement>(".typing-text");
+  if (typing) startTyping(typing);
 
   const hero = document.querySelector<HTMLElement>(".hero-section");
   if (hero) startBackground(hero);

@@ -2121,7 +2121,11 @@ html { transition: background-color 200ms ease; }
    except the hidden-by-default hero extras.
    ========================================================== */
 .hero-typing,
-.hero-hello { display: none; }
+.hero-hello,
+.hero-copy-dark,
+.hd-about { display: none; }
+[data-theme="dark"] .hero-copy-light { display: none; }
+[data-theme="dark"] .hero-copy-dark { display: block; }
 .hero-hl { position: relative; display: inline-block; }
 .hero-hl-ring { display: none; }
 
@@ -2181,9 +2185,10 @@ html { transition: background-color 200ms ease; }
 }
 [data-theme="dark"] .hero-typing {
   display: block;
-  margin: -4px 0 18px;
+  margin: 34px 0 14px;
   font-family: "Poppins", var(--font-sans);
-  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+  font-weight: 700;
   font-weight: 600;
   color: #fff;
   min-height: 1.5em;
@@ -2295,3 +2300,56 @@ html { transition: background-color 200ms ease; }
   .typing-caret { animation: none; }
 }
 [data-theme="dark"] .term-open { background: #1e0b3a; border: 1px solid rgba(192, 132, 252, 0.35); }
+
+/* Dark hero copy laid out like Figma-Portfolio's banner */
+[data-theme="dark"] .hd-lead {
+  margin: 0 0 6px;
+  font-family: "Poppins", var(--font-sans);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+[data-theme="dark"] .hd-title {
+  margin: 0 0 14px;
+  font-family: "Poppins", var(--font-sans);
+  font-size: clamp(2.3rem, 5.4vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+[data-theme="dark"] .hd-tagline { margin: 0; font-size: 1rem; color: rgba(255, 255, 255, 0.78); }
+[data-theme="dark"] .hd-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.01em;
+}
+[data-theme="dark"] .hd-org { display: inline-flex; align-items: center; gap: 6px; color: #60a5fa; font-weight: 600; }
+[data-theme="dark"] .hd-org .icon { width: 18px; height: 18px; }
+[data-theme="dark"] .hd-bio {
+  max-width: 40rem;
+  margin: 22px 0 26px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+[data-theme="dark"] .hd-about { display: block; padding: 72px 0 8px; text-align: center; }
+[data-theme="dark"] .hd-about-line {
+  margin: 0 auto;
+  max-width: 56rem;
+  font-family: "Poppins", var(--font-sans);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  line-height: 1.45;
+  color: #fff;
+}
+[data-theme="dark"] .hd-about-line span { color: #c084fc; }
+[data-theme="dark"] .hd-about-line small { display: inline-block; margin-top: 6px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); font-family: var(--font-sans); }
+@media (max-width: 900px) {
+  [data-theme="dark"] .hero-copy-dark { text-align: left; }
+  [data-theme="dark"] .hd-about { padding-top: 48px; }
+}

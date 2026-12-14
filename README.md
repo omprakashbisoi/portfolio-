@@ -13,7 +13,7 @@ portfolio/
 ├── stats.js                          # Live GitHub + LeetCode stats (6-hour browser cache)
 ├── playground.js                     # In-browser API playground (/api/v1/...)
 ├── enhance.js / src/enhance.ts       # WebGL hero grid, cursor, spotlight effects
-├── projects/
+├── case-studies/
 │   ├── carlelo.html                  # Case study: CarLelo marketplace
 │   ├── golang-auth.html              # Case study: Go auth system
 │   └── django-blog.html              # Case study: Django blog RBAC

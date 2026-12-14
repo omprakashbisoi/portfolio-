@@ -2,27 +2,56 @@
 // Source for enhance.js. Rebuild with: npx -p typescript tsc -p .
 (() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // ----- Hero background: GLSL grid with pulses travelling like requests -----
+    // ----- Hero background: serene soft mist (light) & cursor-lit fluid aurora (dark) -----
     const fragment = `
     precision mediump float;
     uniform vec2 size, mouse;
-    uniform float time;
-    float hash(float n) { return fract(sin(n) * 43758.5453); }
+    uniform float time, dark;
     void main() {
       vec2 p = gl_FragCoord.xy;
-      vec2 cell = abs(fract(p / 48.0) - 0.5) * 48.0;
-      float grid = step(23.0, max(cell.x, cell.y));
-      float row = floor(p.y / 48.0);
-      float head = fract(time * (0.04 + 0.08 * hash(row)) + hash(row + 7.0)) * (size.x + 200.0);
-      float d = head - p.x;
-      float pulse = step(23.0, cell.y) * step(0.0, d) * exp(-d / 60.0) * step(0.55, hash(row + 3.0));
-      float col = floor(p.x / 48.0);
-      float vhead = fract(time * (0.03 + 0.06 * hash(col + 11.0)) + hash(col + 5.0)) * (size.y + 200.0);
-      float vd = vhead - (size.y - p.y);
-      float vpulse = step(23.0, cell.x) * step(0.0, vd) * exp(-vd / 50.0) * step(0.75, hash(col + 9.0));
-      float glow = exp(-distance(p, mouse) / 170.0);
-      float alpha = grid * (0.09 + glow * 0.5) + (pulse + vpulse) * 0.7;
-      gl_FragColor = vec4(vec3(0.145, 0.388, 0.922) * alpha, alpha);
+      vec2 safeSize = max(size, vec2(1.0));
+      float minDim = max(min(safeSize.x, safeSize.y), 1.0);
+      vec2 uv = p / safeSize;
+      vec2 st = (p - 0.5 * safeSize) / minDim;
+      vec2 mNorm = (mouse - 0.5 * safeSize) / minDim;
+
+      float dist = length(st - mNorm);
+      float spot = exp(-dist * dist * 3.1);
+      float aura = exp(-dist * dist * 1.05);
+      float edge = smoothstep(0.0, 0.20, uv.x) * smoothstep(1.0, 0.80, uv.x)
+                 * smoothstep(0.0, 0.22, uv.y) * smoothstep(1.0, 0.78, uv.y);
+
+      float t = time * 0.32;
+      vec2 q = st * 2.0 + 0.22 * (st - mNorm) * spot;
+      float w1 = sin(q.x * 2.2 + t + 1.1 * sin(q.y * 1.8 - t * 0.7));
+      float w2 = cos(q.y * 2.3 - t * 0.8 + 1.15 * cos(q.x * 1.7 + t * 0.6));
+      float flow = 0.5 + 0.5 * sin(w1 * 1.35 + w2 * 1.35 + t * 0.45);
+
+      if (dark > 0.5) {
+        vec2 cell = abs(fract(p / 48.0) - 0.5) * 48.0;
+        float grid = step(23.0, max(cell.x, cell.y));
+        vec3 deepBg = vec3(0.015, 0.03, 0.075);
+        vec3 cobalt = vec3(0.08, 0.28, 0.72);
+        vec3 teal = vec3(0.03, 0.54, 0.58);
+        vec3 cyanGlow = vec3(0.14, 0.78, 0.74);
+
+        vec3 grad = mix(cobalt, teal, smoothstep(0.16, 0.84, flow));
+        grad = mix(grad, cyanGlow, smoothstep(0.62, 1.0, flow) * 0.55);
+
+        float lightMask = (0.20 + 0.45 * aura + 0.82 * spot) * edge;
+        vec3 col = mix(deepBg, grad, clamp(lightMask * 0.76, 0.0, 1.0));
+        col += cyanGlow * grid * spot * 0.08 * edge;
+        float alpha = clamp(lightMask * 0.94, 0.0, 0.95);
+        gl_FragColor = vec4(col * alpha, alpha);
+        return;
+      }
+
+      // Light mode: delicate pastel-blue ambient wash with zero text interference
+      vec3 softBlue = vec3(0.86, 0.92, 1.0);
+      vec3 skyTint = vec3(0.82, 0.94, 0.98);
+      vec3 lightCol = mix(softBlue, skyTint, flow);
+      float lightAlpha = (0.14 + 0.16 * flow + 0.18 * spot) * edge;
+      gl_FragColor = vec4(lightCol * lightAlpha, lightAlpha);
     }`;
     function startBackground(hero) {
         const canvas = document.createElement("canvas");
@@ -55,10 +84,32 @@
         const uSize = gl.getUniformLocation(program, "size");
         const uMouse = gl.getUniformLocation(program, "mouse");
         const uTime = gl.getUniformLocation(program, "time");
-        let mx = -999, my = -999, visible = true, frame = 0;
+        const uDark = gl.getUniformLocation(program, "dark");
+        let targetX = -999;
+        let targetY = -999;
+        let smx = -999;
+        let smy = -999;
+        let hasMoved = false;
+        let visible = true;
+        let frame = 0;
+        const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
         const draw = (ms) => {
-            gl.uniform2f(uMouse, mx, my);
+            const darkMode = isDark();
+            const fallbackX = canvas.width * 0.5;
+            const fallbackY = canvas.height * 0.52;
+            const goalX = darkMode && !hasMoved ? fallbackX : targetX;
+            const goalY = darkMode && !hasMoved ? fallbackY : targetY;
+            if (smx < -500 || calm) {
+                smx = goalX;
+                smy = goalY;
+            }
+            else {
+                smx += (goalX - smx) * 0.1;
+                smy += (goalY - smy) * 0.1;
+            }
+            gl.uniform2f(uMouse, smx, smy);
             gl.uniform1f(uTime, ms / 1000);
+            gl.uniform1f(uDark, darkMode ? 1.0 : 0.0);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
             frame = visible && !calm ? requestAnimationFrame(draw) : 0;
         };
@@ -72,9 +123,19 @@
         };
         hero.addEventListener("pointermove", (e) => {
             const r = hero.getBoundingClientRect();
-            mx = e.clientX - r.left;
-            my = r.bottom - e.clientY;
+            targetX = e.clientX - r.left;
+            targetY = r.bottom - e.clientY;
+            hasMoved = true;
+            if (!frame)
+                draw(performance.now());
         });
+        hero.addEventListener("pointerleave", () => {
+            hasMoved = false;
+        });
+        new MutationObserver(() => {
+            if (!frame)
+                draw(performance.now());
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
         window.addEventListener("resize", resize);
         new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
@@ -113,7 +174,10 @@
                 return "";
             },
             clear: () => (out.textContent = ""),
-            exit: () => (dialog.close(), ""),
+            exit: () => {
+                dialog.close();
+                return "";
+            },
         };
         const history = [];
         let index = 0;
@@ -126,6 +190,7 @@
             }
             if (e.key !== "Enter")
                 return;
+            e.preventDefault();
             const name = input.value.trim().toLowerCase();
             input.value = "";
             if (!name)

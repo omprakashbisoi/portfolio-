@@ -401,9 +401,9 @@
     { label: "View Developer Profile as JSON", hint: "API", action: openJsonModal },
     { label: "Jump to Live GitHub & LeetCode Stats", hint: "#activity", action: () => navigateTo("#activity") },
     { label: "Open API Playground", hint: "#playground", action: () => navigateTo("#playground") },
-    { label: "Read CarLelo Case Study", hint: "Page", action: () => (window.location.href = "projects/carlelo.html") },
-    { label: "Read Golang Auth Case Study", hint: "Page", action: () => (window.location.href = "projects/golang-auth.html") },
-    { label: "Read Django Blog Case Study", hint: "Page", action: () => (window.location.href = "projects/django-blog.html") },
+    { label: "Read CarLelo Case Study", hint: "Page", action: () => (window.location.href = "case-studies/carlelo.html") },
+    { label: "Read Golang Auth Case Study", hint: "Page", action: () => (window.location.href = "case-studies/golang-auth.html") },
+    { label: "Read Django Blog Case Study", hint: "Page", action: () => (window.location.href = "case-studies/django-blog.html") },
     { label: "Toggle Dark / Light Theme", hint: "Theme", action: () => window.toggleTheme && window.toggleTheme() },
     {
       label: "Copy Email Address (omprakashbisoi5@gmail.com)",

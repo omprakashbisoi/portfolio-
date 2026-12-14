@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var BASE = "/api/v1";
-  var CASE_STUDIES = { carlelo: "projects/carlelo.html", "golang-auth": "projects/golang-auth.html", "django-blog": "projects/django-blog.html" };
+  var CASE_STUDIES = { carlelo: "case-studies/carlelo.html", "golang-auth": "case-studies/golang-auth.html", "django-blog": "case-studies/django-blog.html" };
 
   function data() { return window.PORTFOLIO_DATA || { candidate: {}, projects: {} }; }
 
@@ -15,7 +15,7 @@
       status: slug === "itplacementx" ? "in_progress" : "shipped",
       repo: p.repoUrl,
       case_study: CASE_STUDIES[slug] ? location.origin + location.pathname.replace(/[^/]*$/, "") + CASE_STUDIES[slug] : null,
-      href: BASE + "/projects/" + slug
+      href: BASE + "/case-studies/" + slug
     };
   }
 
@@ -25,13 +25,13 @@
       return { name: c.name, role: c.role, location: c.location, seeking: c.seeking, links: c.links };
     } },
     { path: "/experience", desc: "Industry experience", handler: function () { return data().candidate.experience; } },
-    { path: "/projects", desc: "All projects", handler: function () {
+    { path: "/case-studies", desc: "All engineering case studies", handler: function () {
       var slugs = Object.keys(data().projects);
       return { count: slugs.length, results: slugs.map(projectSummary) };
     } },
-    { path: "/projects/:slug", desc: "One project in detail", example: "/projects/carlelo", handler: function (params) {
+    { path: "/case-studies/:slug", desc: "One case study in detail", example: "/case-studies/carlelo", handler: function (params) {
       var p = data().projects[params.slug];
-      if (!p) return { status: 404, body: { error: "Not Found", detail: "No project with slug '" + params.slug + "'.", valid_slugs: Object.keys(data().projects) } };
+      if (!p) return { status: 404, body: { error: "Not Found", detail: "No case study with slug '" + params.slug + "'.", valid_slugs: Object.keys(data().projects) } };
       var s = projectSummary(params.slug);
       return { slug: s.slug, title: p.title, status: s.status, stack: s.stack, summary: p.summary, flow: p.flow.split(" -> "), modules: p.modules, repo: p.repoUrl, case_study: s.case_study };
     } },

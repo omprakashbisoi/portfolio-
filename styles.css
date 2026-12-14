@@ -1948,20 +1948,39 @@ html { transition: background-color 200ms ease; }
 .cmd-trigger, .cmd-trigger span, .cmd-trigger kbd { white-space: nowrap; }
 @media (min-width: 769px) and (max-width: 1320px) { .cmd-trigger span { display: none; } }
 
-/* ---------- Hero panel (dark flowing gradient) ---------- */
+/* ---------- Hero panel (flowing gradient, follows theme) ---------- */
 .hero-section {
   margin: 16px clamp(8px, 2vw, 24px) 0;
   padding: 88px 0 96px;
   border-radius: 28px;
   overflow: hidden;
+  border: 1px solid #dbe7f5;
+  /* Light theme: pastel wash (also the fallback when WebGL is unavailable) */
   background:
-    radial-gradient(60% 80% at 10% 10%, rgba(0, 189, 204, 0.75), transparent 60%),
-    radial-gradient(50% 70% at 45% 60%, rgba(23, 92, 173, 0.7), transparent 65%),
+    radial-gradient(60% 80% at 10% 10%, rgba(165, 238, 240, 0.7), transparent 60%),
+    radial-gradient(50% 70% at 45% 60%, rgba(190, 214, 252, 0.7), transparent 65%),
+    #f8fbff;
+}
+.hero-section .status-pill { background: rgba(255, 255, 255, 0.7); }
+.hero-section .profile-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px -28px rgba(15, 40, 90, 0.35);
+}
+.hero-section .btn-secondary { background: rgba(255, 255, 255, 0.75); }
+
+/* Dark theme: deep navy panel with teal/blue currents */
+[data-theme="dark"] .hero-section {
+  border-color: transparent;
+  background:
+    radial-gradient(60% 80% at 10% 10%, rgba(0, 132, 150, 0.6), transparent 60%),
+    radial-gradient(50% 70% at 45% 60%, rgba(20, 76, 148, 0.6), transparent 65%),
     #00020f;
   --text-emphasis: #ffffff;
   --text-heading: #ffffff;
-  --text-body: rgba(255, 255, 255, 0.84);
-  --text-muted: rgba(255, 255, 255, 0.68);
+  --text-body: rgba(255, 255, 255, 0.86);
+  --text-muted: rgba(255, 255, 255, 0.7);
   --border: rgba(255, 255, 255, 0.16);
   --border-strong: rgba(255, 255, 255, 0.3);
   --bg-main: rgba(255, 255, 255, 0.06);
@@ -1970,25 +1989,23 @@ html { transition: background-color 200ms ease; }
   --accent-border: rgba(103, 232, 249, 0.35);
   color: var(--text-body);
 }
-.hero-section .status-pill { color: #a5f3fc; }
-.hero-section .status-dot { background: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25); }
-.hero-section .hero-title { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25); }
-.hero-section .btn-primary { background: #ffffff; color: #0b1120; border-color: #ffffff; }
-.hero-section .btn-primary:hover { background: #e0f7fa; border-color: #e0f7fa; }
-.hero-section .btn-secondary { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
-.hero-section .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
-.hero-section .btn-ghost { color: rgba(255, 255, 255, 0.85); }
-.hero-section .btn-ghost:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-.hero-section .social-link:hover { color: #67e8f9; }
-.hero-section .profile-card {
-  background: rgba(2, 6, 23, 0.42);
+[data-theme="dark"] .hero-section .status-pill { color: #a5f3fc; background: rgba(2, 6, 23, 0.35); }
+[data-theme="dark"] .hero-section .status-dot { background: #22d3ee; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25); }
+[data-theme="dark"] .hero-section .hero-title { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .hero-section .btn-primary { background: #ffffff; color: #0b1120; border-color: #ffffff; }
+[data-theme="dark"] .hero-section .btn-primary:hover { background: #e0f7fa; border-color: #e0f7fa; }
+[data-theme="dark"] .hero-section .btn-secondary { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+[data-theme="dark"] .hero-section .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+[data-theme="dark"] .hero-section .btn-ghost { color: rgba(255, 255, 255, 0.85); }
+[data-theme="dark"] .hero-section .btn-ghost:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+[data-theme="dark"] .hero-section .social-link:hover { color: #67e8f9; }
+[data-theme="dark"] .hero-section .profile-card {
+  background: rgba(2, 6, 23, 0.5);
   border-color: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
 }
-.hero-section .profile-role { color: #67e8f9; }
-.hero-section .spotlight {
+[data-theme="dark"] .hero-section .profile-role { color: #67e8f9; }
+[data-theme="dark"] .hero-section .spotlight {
   background-image: radial-gradient(260px circle at var(--mx, -300px) var(--my, -300px),
     rgba(103, 232, 249, 0.1), transparent 70%);
 }

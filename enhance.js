@@ -2,11 +2,13 @@
 // Source for enhance.js. Rebuild with: npx -p typescript tsc -p .
 (() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // ----- Hero background: flowing teal/blue gradient with fine vertical scanlines -----
+    // ----- Hero background: flowing gradient that follows the site theme -----
+    // Dark theme: deep navy with teal/blue currents and faint scanlines.
+    // Light theme: soft pastel sky/teal wash with no lines, so dark text stays readable.
     const fragment = `
     precision mediump float;
     uniform vec2 size, mouse;
-    uniform float time;
+    uniform float time, dark;
     void main() {
       vec2 uv = gl_FragCoord.xy / size;
       vec2 q = vec2(uv.x * size.x / size.y, uv.y) * 0.75;
@@ -15,19 +17,32 @@
                                cos(q.x * 1.9 - t * 1.3) + sin(q.x * 3.7 + t * 0.8));
       float a = 0.5 + 0.5 * sin(w.x * 1.6 + t * 2.0 + sin(w.y * 2.0 + t));
       float b = 0.5 + 0.5 * sin(w.y * 2.2 - t * 1.4 + cos(w.x * 1.4 - t));
-      vec3 deep = vec3(0.0, 0.01, 0.06);
-      vec3 navy = vec3(0.02, 0.05, 0.32);
-      vec3 blue = vec3(0.09, 0.36, 0.68);
-      vec3 teal = vec3(0.0, 0.74, 0.80);
-      vec3 col = mix(deep, navy, b);
-      col = mix(col, blue, smoothstep(0.35, 0.9, a) * 0.85);
-      col = mix(col, teal, smoothstep(0.5, 1.0, a * b + 0.35 * (1.0 - uv.x)) * 0.9);
       vec2 m = mouse / size.y * 0.75;
-      col += teal * exp(-distance(q, m) * 3.5) * 0.22;
-      col *= mix(0.08, 1.0, smoothstep(1.1, 0.3, uv.x));
-      col *= mix(0.6, 1.0, smoothstep(0.0, 0.4, uv.y));
-      col *= 0.93 + 0.07 * sin(gl_FragCoord.x * 1.5708);
-      gl_FragColor = vec4(col, 1.0);
+      float glow = exp(-distance(q, m) * 3.5);
+
+      vec3 deep = vec3(0.0, 0.01, 0.06);
+      vec3 navy = vec3(0.02, 0.05, 0.30);
+      vec3 blue = vec3(0.08, 0.30, 0.58);
+      vec3 teal = vec3(0.0, 0.52, 0.60);
+      vec3 d = mix(deep, navy, b);
+      d = mix(d, blue, smoothstep(0.35, 0.9, a) * 0.7);
+      d = mix(d, teal, smoothstep(0.5, 1.0, a * b + 0.3 * (1.0 - uv.x)) * 0.65);
+      d += teal * glow * 0.18;
+      d *= mix(0.1, 1.0, smoothstep(1.1, 0.3, uv.x));
+      d *= mix(0.6, 1.0, smoothstep(0.0, 0.4, uv.y));
+      d *= 0.97 + 0.03 * sin(gl_FragCoord.x * 1.5708);
+
+      vec3 paper = vec3(0.975, 0.985, 1.0);
+      vec3 sky = vec3(0.86, 0.92, 1.0);
+      vec3 lblue = vec3(0.74, 0.84, 0.99);
+      vec3 lteal = vec3(0.76, 0.94, 0.95);
+      vec3 l = mix(paper, sky, b * 0.8);
+      l = mix(l, lblue, smoothstep(0.4, 0.95, a) * 0.55);
+      l = mix(l, lteal, smoothstep(0.5, 1.0, a * b + 0.3 * (1.0 - uv.x)) * 0.6);
+      l = mix(l, lteal, glow * 0.25);
+      l = mix(l, paper, smoothstep(0.35, 1.1, uv.x) * 0.55);
+
+      gl_FragColor = vec4(mix(l, d, dark), 1.0);
     }`;
     function startBackground(hero) {
         const canvas = document.createElement("canvas");
@@ -60,6 +75,13 @@
         const uSize = gl.getUniformLocation(program, "size");
         const uMouse = gl.getUniformLocation(program, "mouse");
         const uTime = gl.getUniformLocation(program, "time");
+        const uDark = gl.getUniformLocation(program, "dark");
+        const root = document.documentElement;
+        const setTheme = () => {
+            gl.uniform1f(uDark, root.getAttribute("data-theme") === "dark" ? 1 : 0);
+            if (!frame)
+                draw(performance.now());
+        };
         let mx = -999, my = -999, visible = true, frame = 0;
         const draw = (ms) => {
             gl.uniform2f(uMouse, mx, my);
@@ -86,7 +108,9 @@
             if (visible && !frame)
                 frame = requestAnimationFrame(draw);
         }).observe(hero);
+        new MutationObserver(setTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         resize();
+        setTheme();
     }
     // ----- Terminal: visitors explore the portfolio by typing commands -----
     function startTerminal() {

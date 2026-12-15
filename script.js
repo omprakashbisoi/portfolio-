@@ -650,17 +650,158 @@
 (function () {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  document.querySelectorAll(".project-card, .highlight-card, .experience-card, .profile-card").forEach((card) => {
-    card.classList.add("spotlight");
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  document
+    .querySelectorAll(".figma-exp-card, .figma-glass-box, .highlight-card, .profile-card, .live-card")
+    .forEach((card) => {
+      card.classList.add("spotlight");
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--mx");
+        card.style.removeProperty("--my");
+      });
     });
-    card.addEventListener("pointerleave", () => {
-      card.style.removeProperty("--mx");
-      card.style.removeProperty("--my");
+})();
+
+// Hero Typing Role Effect + Interactive Orbital Language Map
+(function () {
+  const typedEl = document.getElementById("typedRole");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const roles = ["Backend Developer", "Software Engineer", "FastAPI & Django Architect", "Problem Solver"];
+
+  if (typedEl && !reduced) {
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = true;
+
+    function tick() {
+      const current = roles[roleIdx];
+      if (deleting) {
+        charIdx -= 1;
+        typedEl.textContent = current.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tick, 320);
+          return;
+        }
+        setTimeout(tick, 45);
+      } else {
+        charIdx += 1;
+        typedEl.textContent = current.slice(0, charIdx);
+        if (charIdx >= current.length) {
+          deleting = true;
+          setTimeout(tick, 2000);
+          return;
+        }
+        setTimeout(tick, 85);
+      }
+    }
+    setTimeout(tick, 1800);
+  }
+
+  const SKILL_MAP = {
+    python: {
+      badge: "Language · Advanced",
+      title: "Python",
+      desc: "Core backend language used in FastAPI microservices at Maruti Suzuki and full-stack Django platforms (CarLelo, Blog RBAC)."
+    },
+    cpp: {
+      badge: "Language · Advanced",
+      title: "C++",
+      desc: "Primary language for Data Structures & Algorithms — 300+ problems solved on LeetCode with STL optimization."
+    },
+    go: {
+      badge: "Language · Intermediate",
+      title: "Golang",
+      desc: "Built a modular, framework-independent authentication service using Go's net/http stdlib, crypto/rand sessions, and MySQL."
+    },
+    sql: {
+      badge: "Language · Querying & Schema",
+      title: "SQL",
+      desc: "Relational schema design, indexing, joins, and prepared statements across MySQL-backed production and academic systems."
+    },
+    js: {
+      badge: "Web · Interactive Frontend",
+      title: "JavaScript",
+      desc: "DOM manipulation, client-side routing (API Playground), WebGL enhancements, and interactive dashboards in CarLelo."
+    },
+    fastapi: {
+      badge: "Framework · MSIL Internship",
+      title: "FastAPI",
+      desc: "Developed REST APIs at Maruti Suzuki India Limited for the iServe Knowledge-Based Chatbot with async routing and OpenAPI."
+    },
+    django: {
+      badge: "Framework · Production Apps",
+      title: "Django",
+      desc: "Built multi-role marketplaces (CarLelo), RBAC publishing platforms (Blog), and career workflows (ITPlacementX)."
+    },
+    drf: {
+      badge: "API Layer · Django REST",
+      title: "Django REST Framework",
+      desc: "Configured serializers, permissions, filtering, search, and ordering across 33 REST endpoints in CarLelo."
+    },
+    mysql: {
+      badge: "Database · Relational",
+      title: "MySQL",
+      desc: "Designed normalized 10-table schemas (CarLelo), prepared Go SQL queries, and analyzed MSIL SR/Incident ticket datasets."
+    },
+    jwt: {
+      badge: "Security · Auth & OTP",
+      title: "JWT & Email OTP",
+      desc: "Stateless token authentication and 6-digit expiring Email OTP verification/password-reset workflows."
+    },
+    openapi: {
+      badge: "API Contracts · Swagger",
+      title: "Swagger / OpenAPI",
+      desc: "Interactive API specification, payload validation with Pydantic, and endpoint verification during the MSIL internship."
+    },
+    git: {
+      badge: "Workflow · Version Control",
+      title: "Git & GitHub",
+      desc: "Branch-based collaboration, clean commit history, and open-source project hosting across backend repositories."
+    }
+  };
+
+  const orbMap = document.getElementById("orbitalMap");
+  if (!orbMap) return;
+  const nodes = orbMap.querySelectorAll(".orb-node");
+  const wires = orbMap.querySelectorAll(".orb-wire");
+  const badgeEl = document.getElementById("orbBadge");
+  const descEl = document.getElementById("orbDesc");
+
+  function selectSkill(key) {
+    const info = SKILL_MAP[key];
+    if (!info) return;
+
+    nodes.forEach((n) => {
+      const active = n.getAttribute("data-skill") === key;
+      n.classList.toggle("is-active", active);
+      n.setAttribute("aria-pressed", String(active));
     });
+
+    wires.forEach((w) => {
+      const targets = (w.getAttribute("data-for") || "").split(/\s+/);
+      w.classList.toggle("is-hot", targets.includes(key));
+    });
+
+    if (badgeEl) badgeEl.textContent = info.badge;
+    if (descEl) {
+      descEl.textContent = "";
+      const strong = document.createElement("strong");
+      strong.textContent = `${info.title}: `;
+      descEl.append(strong, document.createTextNode(info.desc));
+    }
+  }
+
+  nodes.forEach((node) => {
+    const key = node.getAttribute("data-skill");
+    node.addEventListener("pointerenter", () => selectSkill(key));
+    node.addEventListener("click", () => selectSkill(key));
   });
 
+  selectSkill("python");
 })();

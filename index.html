@@ -14,15 +14,15 @@
     content="Backend Developer experienced in Python, FastAPI, Django, Golang, and MySQL. Ex-Backend Intern at Maruti Suzuki India Limited."
   />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#2563EB" />
+  <meta name="theme-color" content="#110720" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme.js"></script>
 </head>
@@ -53,12 +53,12 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Stack Map</a>
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#skills" class="nav-link">Skills &amp; DSA</a>
         <a href="#playground" class="nav-link">API</a>
         <a href="#education" class="nav-link">Education</a>
         <a href="#contact" class="nav-link">Contact</a>
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme">
           <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
           <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
         </button>
@@ -90,17 +90,69 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="section hero-section">
-      <div class="container hero-grid">
+    <!-- Hero / Banner Section (Figma-Portfolio layout + Om's Portrait & Narrative) -->
+    <section class="section hero-section" id="home">
+      <div class="container hero-banner">
+        <div class="hero-visual">
+          <div class="hello-callout">
+            <img src="assets/figma/arrow.png" alt="" class="hello-arrow" aria-hidden="true" width="90" height="90" />
+            <p class="hello-text">
+              Hello! I Am <span class="accent-glow">Om Prakash Bisoi</span>
+            </p>
+          </div>
+
+          <div class="portrait-stage">
+            <img src="assets/figma/me-glow.png" alt="" class="portrait-glow" aria-hidden="true" />
+            <div class="portrait-frame">
+              <img
+                src="assets/profile-photo.jpg"
+                alt="Portrait of Om Prakash Bisoi"
+                class="profile-avatar"
+                width="260"
+                height="310"
+              />
+            </div>
+          </div>
+
+          <aside class="profile-card" aria-label="Candidate Summary">
+            <dl class="profile-facts">
+              <div class="fact-row">
+                <dt>Primary Stack</dt>
+                <dd>Python · FastAPI · Django · Go</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Database &amp; APIs</dt>
+                <dd>MySQL · REST · JWT · OpenAPI</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Industry Exp.</dt>
+                <dd>Maruti Suzuki (Digital Enterprise)</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Problem Solving</dt>
+                <dd>300+ LeetCode (C++)</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Academic Record</dt>
+                <dd>8.5 CGPA · VSSUT Burla</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
         <div class="hero-content">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
             Seeking Backend / Software Engineering Internships
           </div>
 
+          <p class="typing-line">
+            I’m a <span class="typed-role" id="typedRole">Backend Developer</span><span class="typed-cursor" aria-hidden="true">|</span>
+          </p>
+
           <h1 class="hero-title">
-            Turning complex problems into reliable backend systems.
+            Turning complex problems into reliable
+            <span class="circle-word"><img src="assets/figma/circle.png" alt="" class="circle-ring" aria-hidden="true" /><span class="gradient-word">backend systems</span></span>.
           </h1>
 
           <div class="hero-subtitle">
@@ -165,98 +217,28 @@
           </div>
 
           <div class="social-row" aria-label="Developer profiles">
-            <a
-              href="https://github.com/omprakashbisoi"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-            >
-              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-              </svg>
+            <a href="https://github.com/omprakashbisoi" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
               GitHub
             </a>
-            <a
-              href="https://www.linkedin.com/in/om-prakash-bisoi/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-            >
-              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
+            <a href="https://www.linkedin.com/in/om-prakash-bisoi/" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" /></svg>
               LinkedIn
             </a>
-            <a
-              href="https://leetcode.com/u/omprakash200345/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-link"
-            >
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
+            <a href="https://leetcode.com/u/omprakash200345/" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
               LeetCode (300+)
             </a>
             <a href="mailto:omprakashbisoi5@gmail.com" class="social-link">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
               omprakashbisoi5@gmail.com
             </a>
           </div>
         </div>
-
-        <!-- Profile Snapshot Card -->
-        <aside class="profile-card" aria-label="Candidate Summary">
-          <div class="profile-header">
-            <div class="avatar-wrap">
-              <img
-                src="assets/profile-photo.jpg"
-                alt="Portrait of Om Prakash Bisoi"
-                class="profile-avatar"
-                width="120"
-                height="150"
-              />
-            </div>
-            <div>
-              <h2 class="profile-name">Om Prakash Bisoi</h2>
-              <p class="profile-role">Backend Developer</p>
-              <p class="profile-uni">B.Tech · VSSUT, Burla (2024–2028)</p>
-            </div>
-          </div>
-
-          <div class="profile-divider"></div>
-
-          <dl class="profile-facts">
-            <div class="fact-row">
-              <dt>Primary Stack</dt>
-              <dd>Python · FastAPI · Django · Go</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Database &amp; APIs</dt>
-              <dd>MySQL · REST · JWT · OpenAPI</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Industry Exp.</dt>
-              <dd>Maruti Suzuki (Digital Enterprise)</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Problem Solving</dt>
-              <dd>300+ LeetCode (C++)</dd>
-            </div>
-            <div class="fact-row">
-              <dt>Academic Record</dt>
-              <dd>8.5 CGPA (9.16 in 4th Sem)</dd>
-            </div>
-          </dl>
-        </aside>
       </div>
     </section>
 
-    <!-- Recruiter At-a-Glance Highlights -->
+    <!-- At-a-Glance Credibility Strip -->
     <section class="section section-alt highlights-section" aria-label="Key Highlights">
       <div class="container">
         <div class="highlights-grid">
@@ -274,42 +256,81 @@
           </div>
           <div class="highlight-card reveal">
             <span class="highlight-value">4 Projects</span>
-            <span class="highlight-label">3 Shipped + 1 In Progress · Django &amp; Go</span>
+            <span class="highlight-label">FastAPI, Django, Golang &amp; MySQL</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Professional Experience Section -->
+    <!-- Work Experience Section (Figma-Portfolio 2x2 3D Icon Cards + MSIL Flow) -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Experience</span>
-          <h2 class="section-title">Industry Experience</h2>
-          <p class="section-desc">
-            Hands-on backend engineering in an enterprise environment, building documented and validated REST services.
-          </p>
+        <div class="section-header exp-header-flex">
+          <div>
+            <span class="section-eyebrow">Work Experience</span>
+            <h2 class="section-title exp-role">Backend Developer Intern</h2>
+            <p class="exp-company">Maruti Suzuki India Limited (MSIL) · Digital Enterprise – AOS · Gurugram, Haryana</p>
+          </div>
+          <div class="exp-period">May 2026 – Jul 2026 · On-site</div>
         </div>
 
-        <article class="experience-card reveal">
-          <div class="exp-top">
-            <div>
-              <div class="exp-badge-row">
-                <span class="badge badge-blue">Internship</span>
-                <span class="badge badge-neutral">On-site · Gurugram, Haryana</span>
-              </div>
-              <h3 class="exp-role">Backend Developer Intern</h3>
-              <p class="exp-company">Maruti Suzuki India Limited (MSIL) · Digital Enterprise – AOS</p>
+        <p class="exp-summary">
+          Contributed to backend REST APIs for the <strong>iServe Knowledge-Based Chatbot</strong>, emphasizing
+          type-safe validation, Swagger/OpenAPI contracts, and structured IT service ticket retrieval.
+        </p>
+
+        <div class="figma-exp-grid">
+          <article class="figma-exp-card reveal">
+            <div class="figma-card-icon">
+              <img src="assets/figma/card-1.png" alt="iServe REST APIs" width="108" height="108" />
             </div>
-            <div class="exp-period">May 2026 – Jul 2026</div>
-          </div>
+            <div>
+              <h3>iServe Chatbot REST APIs</h3>
+              <p>
+                Developed FastAPI endpoints in Python to handle chatbot query processing, knowledge retrieval, and backend service routing.
+              </p>
+            </div>
+          </article>
 
-          <p class="exp-summary">
-            Contributed to backend API development for the <strong>iServe Knowledge-Based Chatbot</strong>, focusing on
-            RESTful endpoint design, strict request validation, OpenAPI documentation, and structured service-request data workflows.
-          </p>
+          <article class="figma-exp-card reveal">
+            <div class="figma-card-icon">
+              <img src="assets/figma/card-2.png" alt="Pydantic Validation" width="108" height="108" />
+            </div>
+            <div>
+              <h3>Pydantic Schema Validation</h3>
+              <p>
+                Enforced strict request and response models with Pydantic to catch malformed payloads and guarantee predictable API contracts.
+              </p>
+            </div>
+          </article>
 
-          <!-- Interactive Experience View Switcher -->
+          <article class="figma-exp-card reveal">
+            <div class="figma-card-icon">
+              <img src="assets/figma/card-3.png" alt="OpenAPI Documentation" width="108" height="108" />
+            </div>
+            <div>
+              <h3>Swagger / OpenAPI Testing</h3>
+              <p>
+                Tested, verified, and documented endpoints through Swagger/OpenAPI for seamless frontend and enterprise service integration.
+              </p>
+            </div>
+          </article>
+
+          <article class="figma-exp-card reveal">
+            <div class="figma-card-icon">
+              <img src="assets/figma/card-4.png" alt="MySQL Ticket Schema" width="108" height="108" />
+            </div>
+            <div>
+              <h3>MySQL &amp; SR/Incident Data</h3>
+              <p>
+                Analyzed SR/Incident ticket fields (department, category, subcategory, problem area, workgroup, closure code, solutions) with MySQL &amp; Git.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Experience Details Switcher -->
+        <div class="experience-card reveal">
           <div class="exp-tabs" role="tablist" aria-label="Experience details view">
             <button
               type="button"
@@ -333,18 +354,10 @@
 
           <div class="exp-panel active" id="exp-panel-responsibilities" role="tabpanel">
             <ul class="clean-list">
-              <li>
-                Developed REST APIs using <strong>Python</strong> and <strong>FastAPI</strong> to power query processing and knowledge retrieval for the iServe assistant.
-              </li>
-              <li>
-                Implemented <strong>Pydantic</strong> schemas for strict request and response validation, preventing malformed payloads across service endpoints.
-              </li>
-              <li>
-                Tested, verified, and documented endpoints with <strong>Swagger / OpenAPI</strong> for reliable frontend and service integration.
-              </li>
-              <li>
-                Worked with <strong>MySQL</strong> and <strong>Git</strong> on service request and incident ticket data—analyzing fields including SR/Incident ID, department, category, subcategory, closure code, workgroup, problem area, and resolution notes.
-              </li>
+              <li>Developed REST APIs using <strong>Python</strong> and <strong>FastAPI</strong> for the iServe Knowledge-Based Assistant.</li>
+              <li>Implemented <strong>Pydantic</strong> schemas for strict request/response validation across service endpoints.</li>
+              <li>Documented and tested routes with <strong>Swagger / OpenAPI</strong> for reliable service handoff.</li>
+              <li>Worked with <strong>MySQL</strong> and <strong>Git</strong> on structured SR/Incident ticket fields and knowledge workflows.</li>
             </ul>
           </div>
 
@@ -374,9 +387,6 @@
                 <span>SR, Category, Workgroup, Solution</span>
               </div>
             </div>
-            <p class="flow-note">
-              Analyzed structured IT service fields (SR/Incident, Department, Category, Subcategory, Problem Area, Workgroup, Closure Code, and Solutions) to support knowledge retrieval APIs.
-            </p>
           </div>
 
           <div class="tag-row">
@@ -388,19 +398,205 @@
             <span class="tag">REST APIs</span>
             <span class="tag">Git</span>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section section-alt" id="projects">
+    <!-- Orbital Language & Stack Mapping Section (Inspired by Figma-Portfolio illustration.png) -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="orbital-header reveal">
+          <span class="section-eyebrow">Languages &amp; Stack Map</span>
+          <h2 class="orbital-title">
+            I’m currently looking to join a <span class="accent-glow">cross-functional engineering team</span>
+          </h2>
+          <p class="orbital-subtitle">
+            that values scalable backend architectures, clean APIs, and disciplined problem solving
+          </p>
+        </div>
+
+        <!-- Custom Interactive Vector Orbital Language Map -->
+        <div class="orbital-map reveal" id="orbitalMap">
+          <!-- Row 1: Programming Languages -->
+          <div class="orb-tier orb-tier-1" aria-label="Programming Languages">
+            <button type="button" class="orb-node is-active" data-skill="python" aria-pressed="true">
+              <span class="orb-icon">Py</span>
+              <span class="orb-label">Python</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="cpp" aria-pressed="false">
+              <span class="orb-icon">C++</span>
+              <span class="orb-label">C++</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="go" aria-pressed="false">
+              <span class="orb-icon">Go</span>
+              <span class="orb-label">Golang</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="sql" aria-pressed="false">
+              <span class="orb-icon">SQL</span>
+              <span class="orb-label">SQL</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="js" aria-pressed="false">
+              <span class="orb-icon">JS</span>
+              <span class="orb-label">JavaScript</span>
+            </button>
+          </div>
+
+          <!-- Row 2: Frameworks, APIs & Tools -->
+          <div class="orb-tier orb-tier-2" aria-label="Frameworks, APIs and Tools">
+            <button type="button" class="orb-node" data-skill="fastapi" aria-pressed="false">
+              <span class="orb-icon">FA</span>
+              <span class="orb-label">FastAPI</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="django" aria-pressed="false">
+              <span class="orb-icon">Dj</span>
+              <span class="orb-label">Django</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="drf" aria-pressed="false">
+              <span class="orb-icon">DRF</span>
+              <span class="orb-label">REST APIs</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="mysql" aria-pressed="false">
+              <span class="orb-icon">DB</span>
+              <span class="orb-label">MySQL</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="jwt" aria-pressed="false">
+              <span class="orb-icon">JWT</span>
+              <span class="orb-label">JWT / OTP</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="openapi" aria-pressed="false">
+              <span class="orb-icon">API</span>
+              <span class="orb-label">OpenAPI</span>
+            </button>
+            <button type="button" class="orb-node" data-skill="git" aria-pressed="false">
+              <span class="orb-icon">Git</span>
+              <span class="orb-label">Git / GitHub</span>
+            </button>
+          </div>
+
+          <!-- Curved SVG Circuit Connectors + Tilted Elliptical Orbits + Central Core Orb -->
+          <div class="orb-stage" aria-hidden="true">
+            <svg class="orb-svg" viewBox="0 0 900 360" fill="none" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="orbWire" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0.2" />
+                </linearGradient>
+                <radialGradient id="orbAura" cx="50%" cy="55%" r="48%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.58" />
+                  <stop offset="55%" stop-color="#6d28d9" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#110720" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="orbRing" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.1" />
+                  <stop offset="50%" stop-color="#c084fc" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0.1" />
+                </linearGradient>
+              </defs>
+
+              <!-- Radial Glow Behind Central Orb -->
+              <ellipse cx="450" cy="235" rx="340" ry="125" fill="url(#orbAura)" />
+
+              <!-- Curved Signal Lines From Skill Tiers To Core Orb -->
+              <g class="orb-wires">
+                <path class="orb-wire" data-for="python fastapi" d="M 160 8 C 200 105, 365 135, 430 198" stroke="url(#orbWire)" stroke-width="1.5" />
+                <path class="orb-wire" data-for="cpp django" d="M 255 8 C 285 100, 395 135, 438 198" stroke="url(#orbWire)" stroke-width="1.5" />
+                <path class="orb-wire" data-for="go drf" d="M 355 8 C 375 95, 420 135, 444 198" stroke="url(#orbWire)" stroke-width="1.5" />
+                <path class="orb-wire" data-for="mysql" d="M 450 8 C 450 90, 450 140, 450 198" stroke="url(#orbWire)" stroke-width="1.6" />
+                <path class="orb-wire" data-for="sql jwt" d="M 545 8 C 525 95, 480 135, 456 198" stroke="url(#orbWire)" stroke-width="1.5" />
+                <path class="orb-wire" data-for="js openapi" d="M 645 8 C 615 100, 505 135, 462 198" stroke="url(#orbWire)" stroke-width="1.5" />
+                <path class="orb-wire" data-for="git" d="M 740 8 C 700 105, 535 135, 470 198" stroke="url(#orbWire)" stroke-width="1.5" />
+              </g>
+
+              <!-- 3 Elliptical Orbits -->
+              <ellipse cx="450" cy="242" rx="405" ry="96" stroke="url(#orbRing)" stroke-width="1.2" />
+              <ellipse cx="450" cy="242" rx="335" ry="76" stroke="url(#orbRing)" stroke-width="1.2" />
+              <ellipse cx="450" cy="242" rx="255" ry="54" stroke="url(#orbRing)" stroke-width="1.2" />
+
+              <!-- Orbiting Verified Engineering Pills -->
+              <g class="orb-satellites" font-family="JetBrains Mono, monospace" font-size="11" fill="#e9d5ff">
+                <g transform="translate(115, 224)">
+                  <rect x="-44" y="-12" width="88" height="24" rx="12" fill="#1e1038" stroke="#7e22ce" />
+                  <text text-anchor="middle" y="4">Pydantic</text>
+                </g>
+                <g transform="translate(210, 294)">
+                  <rect x="-52" y="-12" width="104" height="24" rx="12" fill="#1e1038" stroke="#7e22ce" />
+                  <text text-anchor="middle" y="4">LeetCode 300+</text>
+                </g>
+                <g transform="translate(700, 206)">
+                  <rect x="-46" y="-12" width="92" height="24" rx="12" fill="#1e1038" stroke="#7e22ce" />
+                  <text text-anchor="middle" y="4">HTML5 / CSS3</text>
+                </g>
+                <g transform="translate(768, 266)">
+                  <rect x="-48" y="-12" width="96" height="24" rx="12" fill="#1e1038" stroke="#7e22ce" />
+                  <text text-anchor="middle" y="4">ML &amp; LLMs</text>
+                </g>
+                <g transform="translate(650, 306)">
+                  <rect x="-36" y="-12" width="72" height="24" rx="12" fill="#1e1038" stroke="#7e22ce" />
+                  <text text-anchor="middle" y="4">RBAC</text>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Central Glowing Core Hub -->
+            <div class="orb-core">
+              <span>OPB</span>
+              <small>Backend Core</small>
+            </div>
+          </div>
+
+          <!-- Interactive Readout When Hovering/Clicking Any Language or Tech -->
+          <div class="orbital-readout" id="orbitalInfo" role="status" aria-live="polite">
+            <span class="badge badge-blue" id="orbBadge">Language · Advanced</span>
+            <p id="orbDesc">
+              <strong>Python:</strong> Core backend language used in FastAPI microservices at Maruti Suzuki and full-stack Django platforms (CarLelo, Blog RBAC).
+            </p>
+          </div>
+        </div>
+
+        <!-- DSA / LeetCode + Exploring Strip -->
+        <div class="skills-bottom-grid">
+          <div class="skill-card reveal">
+            <h3 class="skill-category">Currently Exploring</h3>
+            <p class="exploring-note">Expanding from backend systems into intelligent services</p>
+            <div class="tag-row">
+              <span class="tag tag-blue">Machine Learning</span>
+              <span class="tag tag-blue">Deep Learning</span>
+              <span class="tag tag-blue">LLMs</span>
+            </div>
+          </div>
+
+          <aside class="dsa-card reveal">
+            <div class="dsa-row">
+              <div>
+                <span class="badge badge-blue">Data Structures &amp; Algorithms</span>
+                <div class="dsa-number">300+ <span class="dsa-sub">LeetCode (C++)</span></div>
+                <p class="dsa-desc">
+                  Consistent DSA practice across Arrays, Trees, Graphs, Binary Search &amp; Dynamic Programming.
+                </p>
+              </div>
+              <a
+                href="https://leetcode.com/u/omprakash200345/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                @omprakash200345 &rarr;
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section (Figma-Portfolio Alternating Overlapping Showcase) -->
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-header section-header-row">
           <div>
-            <span class="section-eyebrow">Projects</span>
-            <h2 class="section-title">Featured Engineering Projects</h2>
+            <span class="section-eyebrow">Featured Projects</span>
+            <h2 class="section-title">Systems &amp; Applications</h2>
             <p class="section-desc">
-              Practical backend and full-stack applications focused on authentication, role-based access, database design, and clean APIs.
+              Alternating deep-dive showcases with live architecture inspection and dedicated case studies.
             </p>
           </div>
 
@@ -428,150 +624,190 @@
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
+        <div class="figma-projects-list" id="projectsGrid">
           <!-- Project 1: CarLelo -->
-          <article class="project-card reveal" data-category="django">
-            <div class="project-top">
-              <span class="badge badge-blue">Featured · Full-Stack Backend</span>
-              <span class="project-year">2026</span>
+          <article class="project-card figma-project-row reveal" data-category="django">
+            <div class="figma-proj-copy">
+              <span class="figma-proj-eyebrow">Featured Project · Full-Stack Backend</span>
+              <h3 class="project-title">CarLelo (B2C) — Used Car Marketplace</h3>
+              <div class="figma-glass-box">
+                <p class="project-summary">
+                  Full-stack Django marketplace supporting Buyer, Seller, and Super Admin workflows with email OTP
+                  authentication, latitude/longitude car discovery, wishlist, and end-to-end order tracking.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag tag-muted">DRF (Planned)</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/omprakashbisoi/project_car_lelo" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>
+                <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="carlelo">Architecture &amp; Details</button>
+                <a href="case-studies/carlelo.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
+              </div>
             </div>
-            <h3 class="project-title">CarLelo (B2C) — Used Car Marketplace</h3>
-            <p class="project-summary">
-              Full-stack Django marketplace supporting Buyer, Seller, and Super Admin workflows with OTP authentication,
-              geolocation-based car discovery, and end-to-end order tracking.
-            </p>
-            <ul class="project-bullets">
-              <li>Email-based auth &amp; OTP password reset across Buyer, Seller, and Admin roles</li>
-              <li>Latitude/longitude car discovery, wishlist, booking flow, and order management</li>
-              <li>Relational MySQL schema with seller &amp; super-admin CRUD dashboards</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Python</span>
-              <span class="tag">Django</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag tag-muted">DRF (Planned)</span>
-            </div>
-            <div class="project-actions">
-              <a
-                href="https://github.com/omprakashbisoi/project_car_lelo"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                GitHub Repo
-              </a>
-              <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="carlelo">
-                Architecture &amp; Details
-              </button>
-              <a href="case-studies/carlelo.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
+
+            <div class="figma-proj-frame">
+              <div class="frame-window">
+                <div class="frame-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <code>carlelo · django + mysql</code>
+                </div>
+                <div class="frame-body">
+                  <div class="frame-flow">
+                    <span>Buyer / Seller</span> &rarr; <span>Django + OTP</span> &rarr; <span>MySQL (10 Tables)</span>
+                  </div>
+                  <ul class="frame-endpoints">
+                    <li><b class="m-post">POST</b> /api/account/register/verify-otp/</li>
+                    <li><b class="m-get">GET</b> /api/buyer/cars/?lat=20.29&amp;lng=85.82</li>
+                    <li><b class="m-post">POST</b> /api/seller/sell-car/</li>
+                    <li><b class="m-get">GET</b> /api/orders/bookings/</li>
+                  </ul>
+                  <div class="frame-foot">8 Django Apps · 33 REST Endpoints · Role Dashboards</div>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 2: Golang Auth System -->
-          <article class="project-card reveal" data-category="golang">
-            <div class="project-top">
-              <span class="badge badge-neutral">Systems · Auth Service</span>
-              <span class="project-year">Golang</span>
+          <!-- Project 2: Golang Auth System (Even / Reversed) -->
+          <article class="project-card figma-project-row is-even reveal" data-category="golang">
+            <div class="figma-proj-copy">
+              <span class="figma-proj-eyebrow">Featured Project · Systems Auth Service</span>
+              <h3 class="project-title">Modular Authentication System</h3>
+              <div class="figma-glass-box">
+                <p class="project-summary">
+                  Lightweight, framework-independent authentication service written with Go’s standard library
+                  (<code>net/http</code>, <code>crypto/rand</code>, <code>database/sql</code>) and MySQL, keeping routing,
+                  session management, and security boundaries clean.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Golang</span>
+                <span class="tag">net/http</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Session Auth</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/omprakashbisoi/Project-golang-login-signup-" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>
+                <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="golang-auth">Architecture &amp; Details</button>
+                <a href="case-studies/golang-auth.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
+              </div>
             </div>
-            <h3 class="project-title">Modular Authentication System</h3>
-            <p class="project-summary">
-              Lightweight, framework-independent authentication service written in Go, designed with clean separation of
-              handlers, session state, and security boundaries.
-            </p>
-            <ul class="project-bullets">
-              <li>Secure signup, login, logout, and session management workflows</li>
-              <li>Modular, framework-independent Go architecture for easy reuse</li>
-              <li>Minimal server-rendered UI for testing auth &amp; session states</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Golang</span>
-              <span class="tag">Session Auth</span>
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-            </div>
-            <div class="project-actions">
-              <a
-                href="https://github.com/omprakashbisoi/Project-golang-login-signup-"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                GitHub Repo
-              </a>
-              <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="golang-auth">
-                Architecture &amp; Details
-              </button>
-              <a href="case-studies/golang-auth.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
+
+            <div class="figma-proj-frame">
+              <div class="frame-window">
+                <div class="frame-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <code>golang-auth · stdlib + mysql</code>
+                </div>
+                <div class="frame-body">
+                  <div class="frame-flow">
+                    <span>HTML Form</span> &rarr; <span>net/http Handler</span> &rarr; <span>crypto/rand Session</span>
+                  </div>
+                  <ul class="frame-endpoints">
+                    <li><b class="m-post">POST</b> /signup &middot; Prepared SQL Insert</li>
+                    <li><b class="m-post">POST</b> /login &middot; 16-byte Hex Session Cookie</li>
+                    <li><b class="m-get">GET</b> /dashbord &middot; Session Guard</li>
+                    <li><b class="m-post">POST</b> /logout &middot; Cookie &amp; Map Eviction</li>
+                  </ul>
+                  <div class="frame-foot">Zero Framework Overhead · Prepared Statements · Session Store</div>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- Project 3: Django Blog RBAC -->
-          <article class="project-card reveal" data-category="django">
-            <div class="project-top">
-              <span class="badge badge-neutral">Backend · RBAC</span>
-              <span class="project-year">Django</span>
+          <article class="project-card figma-project-row reveal" data-category="django">
+            <div class="figma-proj-copy">
+              <span class="figma-proj-eyebrow">Featured Project · RBAC Backend</span>
+              <h3 class="project-title">Blog Platform with Role-Based Access Control</h3>
+              <div class="figma-glass-box">
+                <p class="project-summary">
+                  Multi-author content publishing platform built in Django around strict permission groups separating
+                  Admin, Editor, and Manager roles across category, post, and user management.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">RBAC</span>
+                <span class="tag">HTML / CSS</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/omprakashbisoi/django-blog" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>
+                <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="django-blog">Architecture &amp; Details</button>
+                <a href="case-studies/django-blog.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
+              </div>
             </div>
-            <h3 class="project-title">Blog Platform with Role-Based Access Control</h3>
-            <p class="project-summary">
-              Multi-user content publishing platform engineered around strict permission boundaries for Admin, Editor,
-              and Manager roles.
-            </p>
-            <ul class="project-bullets">
-              <li>Three-tier RBAC permissions governing post creation, editing, and publishing</li>
-              <li>Custom authentication and authorization guards protecting user &amp; post actions</li>
-              <li>Clean Django ORM models and maintainable server-side templates</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Python</span>
-              <span class="tag">Django</span>
-              <span class="tag">RBAC</span>
-              <span class="tag">HTML / CSS</span>
-            </div>
-            <div class="project-actions">
-              <a
-                href="https://github.com/omprakashbisoi/django-blog"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-sm"
-              >
-                GitHub Repo
-              </a>
-              <button type="button" class="btn btn-ghost btn-sm open-arch-btn" data-project="django-blog">
-                Architecture &amp; Details
-              </button>
-              <a href="case-studies/django-blog.html" class="btn btn-ghost btn-sm case-link">Case Study &rarr;</a>
+
+            <div class="figma-proj-frame">
+              <div class="frame-window">
+                <div class="frame-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <code>django-blog · rbac matrix</code>
+                </div>
+                <div class="frame-body">
+                  <div class="frame-flow">
+                    <span>Request</span> &rarr; <span>@login_required</span> &rarr; <span>Django Groups &amp; Perms</span>
+                  </div>
+                  <ul class="frame-endpoints">
+                    <li><b class="m-get">ADMIN</b> Full User, Group &amp; Publish Control</li>
+                    <li><b class="m-post">EDITOR</b> Draft, Edit &amp; Category Publishing</li>
+                    <li><b class="m-put">MANAGER</b> Content Review &amp; Moderation</li>
+                    <li><b class="m-get">PUBLIC</b> Slug URLs, Search &amp; Comments</li>
+                  </ul>
+                  <div class="frame-foot">5 Core Models · Slug Routing · Draft / Published Workflow</div>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Project 4: ITPlacementX -->
-          <article class="project-card reveal" data-category="django in-progress">
-            <div class="project-top">
-              <span class="badge badge-amber">In Progress</span>
-              <span class="project-year">Backend</span>
+          <!-- Project 4: ITPlacementX (Even / Reversed) -->
+          <article class="project-card figma-project-row is-even reveal" data-category="django in-progress">
+            <div class="figma-proj-copy">
+              <span class="figma-proj-eyebrow">In Progress · Career Acceleration Platform</span>
+              <h3 class="project-title">ITPlacementX — Mentorship &amp; Hiring Backend</h3>
+              <div class="figma-glass-box">
+                <p class="project-summary">
+                  Career mentorship and networking backend uniting Trainees, Trainers, Companies, and Admins with
+                  stateless JWT authentication, email OTP verification, and mentorship scheduling.
+                </p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Django</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">JWT</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag tag-muted">Next.js (Planned)</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm open-arch-btn" data-project="itplacementx">Architecture &amp; Roadmap</button>
+                <span class="repo-pending">Repo publishing soon</span>
+              </div>
             </div>
-            <h3 class="project-title">ITPlacementX — Career Acceleration Platform</h3>
-            <p class="project-summary">
-              Career mentorship and networking backend uniting Trainees, Trainers, Companies, and Admins with
-              JWT authentication and email OTP verification.
-            </p>
-            <ul class="project-bullets">
-              <li>Multi-role user architecture: Trainee, Trainer, Company, and Admin</li>
-              <li>JWT-secured REST endpoints with Email OTP registration workflow</li>
-              <li>Mentorship scheduling, trainer profiles, and frontend client planned</li>
-            </ul>
-            <div class="tag-row">
-              <span class="tag">Django</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">JWT</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag tag-muted">Next.js (Planned)</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-secondary btn-sm open-arch-btn" data-project="itplacementx">
-                Architecture &amp; Roadmap
-              </button>
-              <span class="repo-pending">Repo publishing soon</span>
+
+            <div class="figma-proj-frame">
+              <div class="frame-window">
+                <div class="frame-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <code>itplacementx · architecture blueprint</code>
+                </div>
+                <div class="frame-body">
+                  <div class="frame-flow">
+                    <span>4 Role Portals</span> &rarr; <span>JWT + Email OTP</span> &rarr; <span>MySQL Mentorship</span>
+                  </div>
+                  <ul class="frame-endpoints">
+                    <li><b class="m-post">AUTH</b> JWT Access / Refresh &amp; OTP Verification</li>
+                    <li><b class="m-get">ROLES</b> Trainee · Trainer · Company · Admin</li>
+                    <li><b class="m-post">CORE</b> Trainer Profiles &amp; Session Scheduling</li>
+                    <li><b class="m-put">NEXT</b> Decoupled React / Next.js Client</li>
+                  </ul>
+                  <div class="frame-foot">Role-Based API · Email OTP Registration · Active Development</div>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -579,107 +815,6 @@
         <div class="empty-projects" id="emptyProjects" hidden>
           <p>No projects match your current filter or search term.</p>
           <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset Filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills & Problem Solving Section -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Capabilities</span>
-          <h2 class="section-title">Technical Stack &amp; Problem Solving</h2>
-          <p class="section-desc">
-            Technologies used directly in internships, production-style projects, and competitive programming.
-          </p>
-        </div>
-
-        <div class="skills-layout">
-          <div class="skills-grid">
-            <div class="skill-card reveal">
-              <h3 class="skill-category">Languages</h3>
-              <div class="tag-row">
-                <span class="tag">Python (Advanced)</span>
-                <span class="tag">C++ (Advanced)</span>
-                <span class="tag">Go (Intermediate)</span>
-                <span class="tag">SQL</span>
-              </div>
-            </div>
-
-            <div class="skill-card reveal">
-              <h3 class="skill-category">Backend &amp; Frameworks</h3>
-              <div class="tag-row">
-                <span class="tag">FastAPI</span>
-                <span class="tag">Django</span>
-                <span class="tag">Django REST Framework</span>
-              </div>
-            </div>
-
-            <div class="skill-card reveal">
-              <h3 class="skill-category">APIs &amp; Databases</h3>
-              <div class="tag-row">
-                <span class="tag">MySQL</span>
-                <span class="tag">REST APIs</span>
-                <span class="tag">JWT Authentication</span>
-                <span class="tag">Pydantic</span>
-                <span class="tag">Swagger / OpenAPI</span>
-              </div>
-            </div>
-
-            <div class="skill-card reveal">
-              <h3 class="skill-category">Web &amp; Developer Tools</h3>
-              <div class="tag-row">
-                <span class="tag">JavaScript</span>
-                <span class="tag">HTML5</span>
-                <span class="tag">CSS3</span>
-                <span class="tag">Git</span>
-                <span class="tag">GitHub</span>
-              </div>
-            </div>
-
-            <div class="skill-card skill-card-wide reveal">
-              <div class="exploring-row">
-                <div>
-                  <h3 class="skill-category">Currently Exploring</h3>
-                  <p class="exploring-note">Building foundational knowledge beyond backend engineering</p>
-                </div>
-                <div class="tag-row">
-                  <span class="tag tag-blue">Machine Learning</span>
-                  <span class="tag tag-blue">Deep Learning</span>
-                  <span class="tag tag-blue">LLMs</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- DSA / LeetCode Card -->
-          <aside class="dsa-card reveal">
-            <div class="dsa-top">
-              <span class="badge badge-blue">Data Structures &amp; Algorithms</span>
-              <div class="dsa-number">300+</div>
-              <p class="dsa-caption">Problems Solved on LeetCode</p>
-            </div>
-
-            <p class="dsa-desc">
-              Consistent algorithmic problem solving using <strong>C++</strong>, sharpening time/space optimization,
-              edge-case reasoning, and technical interview readiness.
-            </p>
-
-            <ul class="clean-list dsa-list">
-              <li>Arrays, Hashing, Two Pointers &amp; Sliding Window</li>
-              <li>Linked Lists, Stacks, Queues &amp; Binary Search</li>
-              <li>Trees, Graphs &amp; Dynamic Programming patterns</li>
-            </ul>
-
-            <a
-              href="https://leetcode.com/u/omprakash200345/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-full"
-            >
-              View LeetCode Profile (@omprakash200345)
-            </a>
-          </aside>
         </div>
       </div>
     </section>
@@ -990,8 +1125,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
-  <script src="stats.js"></script>
-  <script src="playground.js"></script>
+  <script src="stats.js" defer></script>
+  <script src="playground.js" defer></script>
   <script src="enhance.js" defer></script>
 </body>
 </html>

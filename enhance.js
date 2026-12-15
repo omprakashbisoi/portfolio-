@@ -20,17 +20,16 @@
       vec2 m = mouse / size.y * 0.75;
       float glow = exp(-distance(q, m) * 3.5);
 
-      vec3 deep = vec3(0.0, 0.01, 0.06);
-      vec3 navy = vec3(0.02, 0.05, 0.30);
-      vec3 blue = vec3(0.08, 0.30, 0.58);
-      vec3 teal = vec3(0.0, 0.52, 0.60);
+      vec3 deep = vec3(0.067, 0.027, 0.125);
+      vec3 navy = vec3(0.16, 0.06, 0.34);
+      vec3 blue = vec3(0.42, 0.16, 0.68);
+      vec3 teal = vec3(0.22, 0.56, 0.86);
       vec3 d = mix(deep, navy, b);
-      d = mix(d, blue, smoothstep(0.35, 0.9, a) * 0.7);
-      d = mix(d, teal, smoothstep(0.5, 1.0, a * b + 0.3 * (1.0 - uv.x)) * 0.65);
-      d += teal * glow * 0.18;
-      d *= mix(0.1, 1.0, smoothstep(1.1, 0.3, uv.x));
-      d *= mix(0.6, 1.0, smoothstep(0.0, 0.4, uv.y));
-      d *= 0.97 + 0.03 * sin(gl_FragCoord.x * 1.5708);
+      d = mix(d, blue, smoothstep(0.32, 0.9, a) * 0.72);
+      d = mix(d, teal, smoothstep(0.55, 1.0, a * b + 0.25 * (1.0 - uv.x)) * 0.45);
+      d += vec3(0.66, 0.33, 0.97) * glow * 0.2;
+      d *= mix(0.25, 1.0, smoothstep(1.1, 0.25, uv.x));
+      d *= mix(0.65, 1.0, smoothstep(0.0, 0.4, uv.y));
 
       vec3 paper = vec3(0.975, 0.985, 1.0);
       vec3 sky = vec3(0.86, 0.92, 1.0);

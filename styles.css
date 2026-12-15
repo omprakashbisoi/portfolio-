@@ -573,16 +573,16 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding-left: 34px;
+  margin-left: 56px;
 }
 
 .hello-arrow {
   position: absolute;
-  left: -24px;
-  top: 2px;
-  width: 56px;
+  left: -50px;
+  top: 8px;
+  width: 60px;
   height: auto;
-  transform: rotate(-52deg);
+  transform: scaleX(-1) rotate(-14deg);
   pointer-events: none;
   opacity: 0.92;
 }
@@ -723,11 +723,35 @@ button {
   50% { opacity: 0; }
 }
 
-.hero-title {
-  margin: 0 0 18px;
+.pill-sep { opacity: 0.5; }
+
+.hero-lead {
+  margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.8vw, 3rem);
-  line-height: 1.16;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.hero-tagline {
+  margin: 0 0 18px;
+  max-width: 54ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.hero-current {
+  font-size: 1.04rem;
+  color: var(--text-emphasis);
+}
+
+.hero-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.14;
   letter-spacing: -0.025em;
   color: var(--text-emphasis);
 }
@@ -735,14 +759,16 @@ button {
 .circle-word {
   position: relative;
   display: inline-block;
-  padding: 0 4px;
+  padding: 0 8px;
+  white-space: nowrap;
 }
 
 .circle-ring {
   position: absolute;
-  inset: -3px -6px;
-  width: calc(100% + 12px);
-  height: calc(100% + 6px);
+  left: -8px;
+  top: -6px;
+  width: calc(100% + 16px);
+  height: calc(100% + 14px);
   object-fit: fill;
   pointer-events: none;
 }
@@ -1881,6 +1907,7 @@ button {
   .hero-visual { order: 2; }
   .hero-content { order: 1; }
   .hello-arrow { display: none; }
+  .hello-callout { margin-left: 0; }
 
   .figma-project-row.is-even .figma-proj-copy,
   .figma-project-row.is-even .figma-proj-frame {
@@ -1944,4 +1971,9 @@ button {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .typed-cursor, .live-dot, .skeleton { animation: none; }
+}
+
+@media (max-width: 520px) {
+  .hero-title { font-size: 1.85rem; }
+  .circle-word { padding: 0 6px; }
 }

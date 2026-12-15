@@ -1904,8 +1904,13 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-visual { order: 2; }
-  .hero-content { order: 1; }
+  /* Phone/tablet: photo first, then intro text, then the summary card */
+  .hero-banner { gap: 22px; justify-items: center; }
+  .hero-visual { display: contents; }
+  .hero-visual .hello-callout { order: 1; }
+  .hero-visual .portrait-stage { order: 2; }
+  .hero-content { order: 3; justify-self: stretch; }
+  .hero-visual .profile-card { order: 4; width: 100%; max-width: 420px; }
   .hello-arrow { display: none; }
   .hello-callout { margin-left: 0; }
 

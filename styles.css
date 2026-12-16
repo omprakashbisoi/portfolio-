@@ -1982,3 +1982,19 @@ button {
   .hero-title { font-size: 1.85rem; }
   .circle-word { padding: 0 6px; }
 }
+
+/* Project status (e.g. redevelopment) */
+.tag-status {
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid var(--amber-border);
+}
+[data-theme="light"] .tag-status { color: #b45309; }
+.project-status-note { margin-top: 10px; font-size: 0.92em; opacity: 0.9; }
+.cs-status-note {
+  padding: 12px 16px;
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  background: rgba(250, 204, 21, 0.08);
+}

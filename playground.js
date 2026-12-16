@@ -12,7 +12,7 @@
       slug: slug,
       title: p.title,
       stack: p.badge.split(" · "),
-      status: slug === "itplacementx" ? "in_progress" : "shipped",
+      status: p.status || (slug === "itplacementx" ? "in_progress" : "shipped"),
       repo: p.repoUrl,
       case_study: CASE_STUDIES[slug] ? location.origin + location.pathname.replace(/[^/]*$/, "") + CASE_STUDIES[slug] : null,
       href: BASE + "/case-studies/" + slug

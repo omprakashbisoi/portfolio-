@@ -46,8 +46,9 @@
     carlelo: {
       badge: "Python · Django · MySQL",
       title: "CarLelo (B2C) — Used Car Marketplace",
+      status: "redevelopment",
       summary:
-        "Full-stack marketplace built around role-separated buyer, seller, and super-admin workflows, backed by a normalized MySQL schema and location-aware discovery.",
+        "Full-stack marketplace built around role-separated buyer, seller, and super-admin workflows, backed by a normalized MySQL schema and location-aware discovery. Currently in a redevelopment phase.",
       flow: "Client Browser -> Django Views & Auth -> Role Guards (Buyer/Seller/Admin) -> MySQL Schema (Users, Listings, Bookings, Orders)",
       modules: [
         "Email-based authentication with OTP password reset workflow",
